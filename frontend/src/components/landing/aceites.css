@@ -18,8 +18,10 @@
 /* nav */
 .ig .nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:16px max(5vw,18px);transition:background .4s}
 .ig .nav.solid{background:rgba(12,33,23,.82);backdrop-filter:blur(10px)}
-.ig .logo{font-family:var(--font-archivo),Archivo,sans-serif;font-variation-settings:"wdth" 125,"wght" 850;font-weight:850;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.ig .logo svg{width:28px;height:28px}
+.ig .logo{display:block;flex:none;text-decoration:none;border-radius:12px;transition:transform .25s}
+.ig .logo:hover{transform:scale(1.05)}
+.ig .logo img{display:block;height:76px;width:auto;transition:height .3s;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.ig .nav.solid .logo img{height:56px}
 .ig .nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .ig .nav nav a{padding:10px 14px;text-decoration:none;border-radius:99px;font-weight:500;color:var(--mute)}
 .ig .nav nav a:hover,.ig .nav nav a:focus-visible{color:var(--ink);background:var(--line)}
@@ -29,7 +31,7 @@
 .ig .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .ig .btn.ghost:hover{background:var(--ink);color:#0c2117}
 .ig .btn:focus-visible,.ig a:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
-@media(max-width:760px){.ig .nav nav{display:none}.ig .nav-actions{margin-left:auto}.ig .nav .btn{min-height:42px;padding:0 16px;font-size:15px}}
+@media(max-width:760px){.ig .logo img{height:56px}.ig .nav nav{display:none}.ig .nav-actions{margin-left:auto}.ig .nav .btn{min-height:42px;padding:0 16px;font-size:15px}}
 @media(max-width:420px){.ig .nav .btn.cotizar{display:none}}
 
 /* hero */

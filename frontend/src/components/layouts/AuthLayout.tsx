@@ -2,17 +2,14 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { archivo, instrument } from "@/lib/fonts";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div data-mode="dark" className={`igd ${archivo.variable} ${instrument.variable} relative flex min-h-screen flex-col overflow-hidden`}>
       <header className="relative z-10 flex items-center justify-between gap-4 px-[max(5vw,18px)] py-4">
-        <Link href="/" aria-label="Invergrasas, inicio" className="flex items-center gap-2.5 rounded-lg">
-          <svg viewBox="0 0 32 32" aria-hidden="true" className="h-7 w-7">
-            <path d="M16 3c5 7 9 11.5 9 17a9 9 0 0 1-18 0c0-5.5 4-10 9-17z" fill="#f2b632" />
-            <path d="M12 21a4 4 0 0 0 4 4" stroke="#0c2117" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-          </svg>
-          <span className="num text-xl font-extrabold">Invergrasas</span>
+        <Link href="/" aria-label="Invergrasas, inicio" className="rounded-xl transition-transform hover:scale-105">
+          <BrandLogo className="h-14 sm:h-[76px]" />
         </Link>
         <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold hover:bg-soft">
           <ArrowLeft size={16} /> Volver al inicio

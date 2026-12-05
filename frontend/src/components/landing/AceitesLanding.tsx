@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Archivo, Instrument_Sans } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -426,11 +427,7 @@ export default function AceitesLanding() {
 
       <header className="nav" id="nav">
         <a className="logo" href="#top" aria-label="Invergrasas, inicio">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 3c5 7 9 11.5 9 17a9 9 0 0 1-18 0c0-5.5 4-10 9-17z" fill="#f2b632" />
-            <path d="M12 21a4 4 0 0 0 4 4" stroke="#0c2117" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-          </svg>
-          Invergrasas
+          <Image src="/logo-invergrasas.png" alt="Invergrasas" width={429} height={329} priority />
         </a>
         <nav aria-label="Principal">
           <a href="#proceso">Proceso</a>

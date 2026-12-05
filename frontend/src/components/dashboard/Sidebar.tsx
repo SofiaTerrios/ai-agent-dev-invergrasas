@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { clearSession, getUserInitials, type SessionUser } from "@/lib/session";
 import { puede, rolLabel } from "@/lib/permisos";
-import Image from "next/image";
+import BrandLogo from "@/components/ui/BrandLogo";
 import {
   LayoutDashboard,
   FileBadge,
@@ -114,18 +114,17 @@ export default function Sidebar({ mobile = false, onClose, user }: SidebarProps)
 
   return (
     <aside className="flex h-full w-[264px] flex-col border-r border-line bg-surf">
-      <div className="flex flex-shrink-0 items-center gap-3 border-b border-line px-5 py-4">
-        <Image src="/logo.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-[10px] bg-white object-cover" />
-        <div className="min-w-0 flex-1">
-          <p className="num text-[17px] font-extrabold leading-tight">Invergrasas</p>
-          <p className="text-xs text-mute">Operaciones</p>
-        </div>
+      <div className="relative flex flex-shrink-0 flex-col items-center gap-1 border-b border-line px-5 py-3">
+        <Link href="/dashboard" aria-label="Invergrasas, ir al dashboard" onClick={onClose} className="rounded-xl">
+          <BrandLogo className="h-[84px]" />
+        </Link>
+        <p className="text-xs font-medium text-mute">Operaciones</p>
         {mobile && (
           <button
             type="button"
             aria-label="Cerrar menú"
             onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-mute hover:bg-surf2"
+            className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-mute hover:bg-surf2"
           >
             <X size={16} />
           </button>
