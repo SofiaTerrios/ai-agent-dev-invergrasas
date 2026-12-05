@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14402a"/><stop offset="1" stop-color="#0b2116"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7be04a"/><stop offset="1" stop-color="#1f9a2e"/></linearGradient>
+    <radialGradient id="oil" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#fff6a8"/><stop offset=".35" stop-color="#ffd23a"/><stop offset=".75" stop-color="#f29a12"/><stop offset="1" stop-color="#b4400c"/></radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <g transform="translate(32 34) scale(1.1) translate(-32 -32)">
+  <path d="M32 6C32 6 13 27.5 13 40.5a19 19 0 0 0 38 0C51 27.5 32 6 32 6z" fill="url(#leaf)"/>
+  <path d="M33.5 9.5C40 18 49 29 49 40.5a17 17 0 0 1-29.5 11.6C25.5 50 30.5 40 33.5 9.5z" fill="url(#oil)"/>
+  <path d="M24.5 31c-2.6 4-4 7.6-4 10.6" stroke="#eaffd6" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/>
+  <ellipse cx="40" cy="37" rx="3.2" ry="5.2" fill="#fff" opacity=".55" transform="rotate(-18 40 37)"/>
+</g>
+</svg>
