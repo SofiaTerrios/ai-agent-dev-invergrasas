@@ -35,8 +35,8 @@ export default function StepParametros({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-[#17251F]">Especificaciones fisicoquímicas</h2>
-        <p className="mt-1 text-sm text-[#6B7F75]">
+        <h2 className="text-xl font-bold text-ink">Especificaciones fisicoquímicas</h2>
+        <p className="mt-1 text-sm text-mute">
           Ingresa los valores obtenidos en el análisis de laboratorio
         </p>
       </div>

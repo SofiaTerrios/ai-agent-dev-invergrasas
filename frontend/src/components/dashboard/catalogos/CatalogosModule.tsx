@@ -76,12 +76,12 @@ export default function CatalogosModule() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#DDE8E2] pb-6">
-        <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86]">Administración</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F] md:text-4xl">Catálogos</h1>
+      <div className="border-b border-line pb-6">
+        <p className="text-sm font-medium text-mute">Administración</p>
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-ink md:text-4xl">Catálogos</h1>
       </div>
 
-      <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-[#DDE8E2]">
+      <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-line">
         {(
           [
             ["productos", "Productos y empaques"],
@@ -96,7 +96,7 @@ export default function CatalogosModule() {
             aria-selected={pestana === id}
             onClick={() => setPestana(id)}
             className={`-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
-              pestana === id ? "border-[#0F6E2E] text-[#0F6E2E]" : "border-transparent text-[#6B7F75]"
+              pestana === id ? "border-brand text-brand" : "border-transparent text-mute"
             }`}
           >
             {label}
@@ -116,7 +116,7 @@ export default function CatalogosModule() {
       {pestana === "actividades" && (
         <div className="space-y-3">
           {!editaActividades && (
-            <p className="text-sm text-[#6B7F75]">Solo el Super Administrador edita este catálogo.</p>
+            <p className="text-sm text-mute">Solo el Super Administrador edita este catálogo.</p>
           )}
           <ListaNombres
             items={actividades}
@@ -130,7 +130,7 @@ export default function CatalogosModule() {
       )}
       {pestana === "vehiculos" &&
         (empresas === null ? (
-          <p className="text-sm text-[#6B7F75]">Cargando...</p>
+          <p className="text-sm text-mute">Cargando...</p>
         ) : (
           <VehiculosPanel empresas={empresas} editable={editaVehiculos} token={token} />
         ))}

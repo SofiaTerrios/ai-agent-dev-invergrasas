@@ -16,3 +16,61 @@ body {
   color: var(--foreground);
   font-family: var(--font-dm-sans), Arial, Helvetica, sans-serif;
 }
+
+/* ---------- Tokens del panel (claro). El modo oscuro los redefine en [data-mode="dark"] ---------- */
+:root {
+  --canvas: #f3f7f4; --surf: #ffffff; --surf2: #f7faf8; --line: #dde8e2; --ink: #17251f; --mute: #5f7269;
+  --brand: #0f6e2e; --brand-ink: #ffffff; --soft: #e7f2eb; --gold: #8f6408; --goldf: #f2b632;
+  --warn: #b5520c; --warnbg: #fdf0e4; --ok: #13692f; --okbg: #e3f3e8; --info: #245fc4; --infobg: #e6eefc;
+  --danger: #c8372d; --dangerbg: #fdeeec;
+  --card-shadow: 0 1px 2px rgba(23,37,31,.05), 0 8px 24px rgba(23,37,31,.06);
+}
+
+[data-mode="dark"] {
+  --canvas: #0b1f15; --surf: #11291d; --surf2: #153122; --line: rgba(246,239,220,.13); --ink: #f6efdc; --mute: #a9b8ad;
+  --brand: #f2b632; --brand-ink: #1d1404; --soft: rgba(242,182,50,.13); --gold: #f2b632; --goldf: #f2b632;
+  --warn: #ff9d5c; --warnbg: rgba(255,157,92,.13); --ok: #7fd69b; --okbg: rgba(92,194,126,.14);
+  --info: #8db4ff; --infobg: rgba(141,180,255,.13); --danger: #e8705f; --dangerbg: rgba(232,112,95,.14);
+  --card-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas); --color-surf: var(--surf); --color-surf2: var(--surf2); --color-line: var(--line);
+  --color-ink: var(--ink); --color-mute: var(--mute); --color-brand: var(--brand); --color-brand-ink: var(--brand-ink);
+  --color-soft: var(--soft); --color-gold: var(--gold); --color-goldf: var(--goldf); --color-warn: var(--warn);
+  --color-warnbg: var(--warnbg); --color-ok: var(--ok); --color-okbg: var(--okbg); --color-info: var(--info);
+  --color-infobg: var(--infobg); --color-danger: var(--danger); --color-dangerbg: var(--dangerbg);
+}
+
+/* ---------- Estructura del panel ---------- */
+.igd {
+  --radius-md: 12px; --radius-lg: 14px;
+  background: var(--canvas); color: var(--ink);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  transition: background .35s, color .35s;
+}
+.igd h1, .igd h2, .igd h3, .igd .num {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: "wdth" 112;
+  letter-spacing: -.01em;
+}
+.igd input, .igd select, .igd textarea { color: var(--ink); }
+.igd select option { background: var(--surf); color: var(--ink); }
+.igd .card { background: var(--surf); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--card-shadow); }
+.igd :focus-visible { outline: 3px solid var(--goldf); outline-offset: 2px; }
+
+@keyframes ig-enter { from { opacity: 0; transform: translateY(12px); } }
+@keyframes ig-slide { from { transform: translateX(100%); } }
+@keyframes ig-pulse { 70% { box-shadow: 0 0 0 8px rgba(47,191,99,0); } 100% { box-shadow: 0 0 0 0 rgba(47,191,99,0); } }
+.ig-enter { animation: ig-enter .5s cubic-bezier(.2,.8,.2,1) backwards; }
+.ig-stag > * { animation: ig-enter .5s cubic-bezier(.2,.8,.2,1) backwards; }
+.ig-stag > *:nth-child(2) { animation-delay: .05s; }
+.ig-stag > *:nth-child(3) { animation-delay: .1s; }
+.ig-stag > *:nth-child(4) { animation-delay: .15s; }
+.ig-stag > *:nth-child(n+5) { animation-delay: .2s; }
+.ig-drawer { animation: ig-slide .35s cubic-bezier(.2,.8,.2,1); }
+.ig-dot { width: 8px; height: 8px; border-radius: 50%; background: #2fbf63; box-shadow: 0 0 0 0 rgba(47,191,99,.5); animation: ig-pulse 2.4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .igd *, .igd *::before, .igd *::after { animation: none !important; transition: none !important; }
+}

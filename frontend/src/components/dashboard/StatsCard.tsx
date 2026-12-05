@@ -13,14 +13,14 @@ export default function StatsCard({
 }: StatsCardProps) {
   const trendClass =
     trend === "up"
-      ? "text-[#0F6E2E]"
+      ? "text-brand"
       : trend === "down"
-        ? "text-[#C86010]"
-        : "text-[#486358]";
+        ? "text-warn"
+        : "text-mute";
 
   return (
-    <article className="rounded-2xl border border-[#E4ECE7] bg-white p-5 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wider text-[#486358]">{title}</p>
+    <article className="rounded-2xl border border-line bg-surf p-5 shadow-sm">
+      <p className="text-xs font-semiboldr text-mute">{title}</p>
       <p
         className="mt-2 text-3xl font-semibold text-[#1F2F27]"
         style={{ fontFamily: "'Playfair Display', serif" }}

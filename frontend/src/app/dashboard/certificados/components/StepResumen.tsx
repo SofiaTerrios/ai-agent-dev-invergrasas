@@ -30,57 +30,57 @@ export default function StepResumen({ formData }: StepResumenProps) {
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-[#17251F]">Resumen del certificado</h2>
-        <p className="mt-1 text-sm text-[#6B7F75]">
+        <h2 className="text-xl font-bold text-ink">Resumen del certificado</h2>
+        <p className="mt-1 text-sm text-mute">
           Confirma que los datos ingresados sean correctos antes de generar el PDF
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <section className="space-y-3 rounded-xl border border-[#DDE8E2] bg-[#FAFCFB] p-5">
-          <h3 className="text-xs font-black uppercase tracking-wider text-[#7D8E86]">
+        <section className="space-y-3 rounded-xl border border-line bg-surf2 p-5">
+          <h3 className="text-xs font-blackr text-mute">
             Información General
           </h3>
           <div className="grid grid-cols-2 gap-y-2 text-sm">
-            <span className="font-bold text-[#486358]">Producto:</span>
-            <span className="capitalize text-[#17251F]">{tipo}</span>
+            <span className="font-bold text-mute">Producto:</span>
+            <span className="capitalize text-ink">{tipo}</span>
 
-            <span className="font-bold text-[#486358]">Empresa:</span>
-            <span className="text-[#17251F]">{empresa_cliente}</span>
+            <span className="font-bold text-mute">Empresa:</span>
+            <span className="text-ink">{empresa_cliente}</span>
 
             {nit_cliente && (
               <>
-                <span className="font-bold text-[#486358]">NIT:</span>
-                <span className="text-[#17251F]">{nit_cliente}</span>
+                <span className="font-bold text-mute">NIT:</span>
+                <span className="text-ink">{nit_cliente}</span>
               </>
             )}
 
-            <span className="font-bold text-[#486358]">Lote:</span>
-            <span className="text-[#17251F]">{lote}</span>
+            <span className="font-bold text-mute">Lote:</span>
+            <span className="text-ink">{lote}</span>
 
             {tipo === "rbd" && peso_kg && (
               <>
-                <span className="font-bold text-[#486358]">Peso:</span>
-                <span className="text-[#17251F]">{displayValue(peso_kg)} kg</span>
+                <span className="font-bold text-mute">Peso:</span>
+                <span className="text-ink">{displayValue(peso_kg)} kg</span>
               </>
             )}
 
-            <span className="font-bold text-[#486358]">Vencimiento:</span>
-            <span className="text-[#17251F]">{fecha_vencimiento}</span>
+            <span className="font-bold text-mute">Vencimiento:</span>
+            <span className="text-ink">{fecha_vencimiento}</span>
           </div>
         </section>
 
-        <section className="space-y-3 rounded-xl border border-[#DDE8E2] bg-[#FAFCFB] p-5">
-          <h3 className="text-xs font-black uppercase tracking-wider text-[#7D8E86]">
+        <section className="space-y-3 rounded-xl border border-line bg-surf2 p-5">
+          <h3 className="text-xs font-blackr text-mute">
             Parámetros Fisicoquímicos
           </h3>
           <div className="space-y-1">
             {Object.entries(parametros)
               .filter(([key, value]) => (tipo === "rbd" ? key !== "punto_nube" : true) && value)
               .map(([key, value]) => (
-                <div key={key} className="flex justify-between border-b border-[#EEF3F0] py-1 text-sm">
-                  <span className="font-bold text-[#486358]">{getLabel(key)}:</span>
-                  <span className="text-[#17251F]">{displayValue(value as string)}</span>
+                <div key={key} className="flex justify-between border-b border-line py-1 text-sm">
+                  <span className="font-bold text-mute">{getLabel(key)}:</span>
+                  <span className="text-ink">{displayValue(value as string)}</span>
                 </div>
               ))}
           </div>

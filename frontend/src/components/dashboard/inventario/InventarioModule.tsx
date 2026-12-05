@@ -88,16 +88,18 @@ export default function InventarioModule() {
 
   if (!session || !puedeLeer) return null;
 
+  const maximo = Math.max(1, ...(saldos ?? []).map((s) => Math.abs(s.saldo)));
+
   // Totals per envase type across clientes
   const totales = new Map<string, number>();
   for (const s of saldos ?? []) totales.set(s.tipo_empaque.nombre, (totales.get(s.tipo_empaque.nombre) ?? 0) + s.saldo);
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#DDE8E2] pb-6 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86]">Operaciones</p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F] md:text-4xl">Inventario de envases</h1>
+          <p className="text-sm font-medium text-mute">Operaciones</p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-ink md:text-4xl">Inventario de envases</h1>
         </div>
         <div className="flex flex-wrap gap-3">
           {puede(rol, "informes", "exportar") && <ExportarExcel filtros={{ empresaId }} token={token} />}
@@ -126,36 +128,47 @@ export default function InventarioModule() {
 
       <div className="flex flex-wrap gap-3">
         {[...totales].map(([nombre, total]) => (
-          <div key={nombre} className="min-w-40 rounded-lg border border-[#DDE8E2] bg-white p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7D8E86]">{nombre} en clientes</p>
-            <p className="mt-2 text-3xl font-black text-[#17251F]">{total}</p>
+          <div key={nombre} className="min-w-40 rounded-lg border border-line bg-surf p-4">
+            <p className="text-xs font-bold text-mute">{nombre} en clientes</p>
+            <p className="mt-2 text-3xl font-black text-ink">{total}</p>
           </div>
         ))}
       </div>
 
       {saldos === null ? (
-        <p className="text-sm text-[#6B7F75]">Cargando...</p>
+        <p className="text-sm text-mute">Cargando...</p>
       ) : saldos.length === 0 ? (
-        <p className="rounded-lg border border-[#DDE8E2] bg-white py-8 text-center text-sm text-[#6B7F75]">
+        <p className="rounded-lg border border-line bg-surf py-8 text-center text-sm text-mute">
           No hay envases retornables en los clientes.
         </p>
       ) : (
-        <ul className="divide-y divide-[#EEF3F0] rounded-lg border border-[#DDE8E2] bg-white">
-          {saldos.map((s) => (
-            <li key={`${s.cliente.id}-${s.tipo_empaque.id}`}>
-              <button
-                type="button"
-                onClick={() => setDetalle(s.cliente)}
-                className="flex w-full items-center justify-between px-4 py-3 text-left hover:bg-[#F8FBF9]"
-              >
-                <span className="font-semibold text-[#17251F]">{s.cliente.razon_social}</span>
-                <span className={`text-sm font-bold ${s.saldo < 0 ? "text-[#C86010]" : "text-[#17251F]"}`}>
-                  {s.saldo} {s.tipo_empaque.nombre.toLowerCase()}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <section className="card overflow-hidden">
+          <h2 className="border-b border-line px-5 py-4 text-[17px] font-bold">Saldo por cliente</h2>
+          <ul className="divide-y divide-line">
+            {[...saldos]
+              .sort((x, y) => y.saldo - x.saldo)
+              .map((s) => (
+                <li key={`${s.cliente.id}-${s.tipo_empaque.id}`}>
+                  <button
+                    type="button"
+                    onClick={() => setDetalle(s.cliente)}
+                    className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-5 py-3.5 text-left hover:bg-surf2 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_9em]"
+                  >
+                    <span className="truncate font-semibold">{s.cliente.razon_social}</span>
+                    <span className="order-3 col-span-2 h-2.5 overflow-hidden rounded-full border border-line bg-surf2 sm:order-none sm:col-span-1">
+                      <span
+                        className={`block h-full rounded-full transition-[width] duration-700 ${s.saldo < 0 ? "bg-warn" : "bg-goldf"}`}
+                        style={{ width: `${(Math.abs(s.saldo) / maximo) * 100}%` }}
+                      />
+                    </span>
+                    <span className={`text-right text-sm font-bold ${s.saldo < 0 ? "text-warn" : ""}`}>
+                      {s.saldo} {s.tipo_empaque.nombre.toLowerCase()}
+                    </span>
+                  </button>
+                </li>
+              ))}
+          </ul>
+        </section>
       )}
 
       {detalle && (
@@ -170,7 +183,7 @@ export default function InventarioModule() {
             {ajuste.cliente ? (
               <p className="text-sm">
                 Cliente: <strong>{ajuste.cliente.razon_social}</strong>{" "}
-                <button type="button" className="text-[#0F6E2E] hover:underline" onClick={() => setAjuste({ ...ajuste, cliente: null })}>
+                <button type="button" className="text-brand hover:underline" onClick={() => setAjuste({ ...ajuste, cliente: null })}>
                   Cambiar
                 </button>
               </p>

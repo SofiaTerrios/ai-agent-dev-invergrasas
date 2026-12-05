@@ -27,14 +27,14 @@ export function TableHead({
   className,
   ...props
 }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <thead className={cn("bg-[#F4F7F5]", className)} {...props} />;
+  return <thead className={cn("bg-surf2", className)} {...props} />;
 }
 
 export function TableBody({
   className,
   ...props
 }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <tbody className={cn("bg-white", className)} {...props} />;
+  return <tbody className={cn("bg-surf", className)} {...props} />;
 }
 
 export function TableRow({
@@ -44,7 +44,7 @@ export function TableRow({
   return (
     <tr
       className={cn(
-        "border-b border-[#E6ECE8] transition-colors hover:bg-[#FAFCFB]",
+        "border-b border-line transition-colors hover:bg-surf2",
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ export function TableHeaderCell({
   return (
     <th
       className={cn(
-        "px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#486358]",
+        "px-4 py-3 text-left text-xs font-semibold text-mute",
         className,
       )}
       {...props}
@@ -71,5 +71,5 @@ export function TableCell({
   className,
   ...props
 }: TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("px-4 py-3 text-sm text-[#24372F]", className)} {...props} />;
+  return <td className={cn("px-4 py-3 text-sm text-ink", className)} {...props} />;
 }

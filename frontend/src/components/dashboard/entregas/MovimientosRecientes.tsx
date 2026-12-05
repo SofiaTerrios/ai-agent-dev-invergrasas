@@ -11,10 +11,10 @@ export default function MovimientosRecientes() {
   const [session] = useState(() => (typeof window === "undefined" ? null : getSession()));
   if (!session || !puede(session.user.rol, "movimientos", "leer")) return null;
   return (
-    <div className="space-y-3 border border-[#DDE8E2] bg-white p-5 shadow-sm">
-      <div className="flex items-center justify-between border-b border-[#EEF3F0] pb-3">
-        <p className="text-xs font-black uppercase tracking-[0.22em] text-[#7D8E86]">Últimas entregas</p>
-        <Link href="/dashboard/entregas" className="text-sm font-semibold text-[#0F6E2E] hover:underline">
+    <div className="card space-y-3 p-5">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <h2 className="text-[17px] font-bold">Últimas entregas</h2>
+        <Link href="/dashboard/entregas" className="text-sm font-semibold text-brand hover:underline">
           Ver todas
         </Link>
       </div>

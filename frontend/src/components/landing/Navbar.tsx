@@ -10,14 +10,14 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (pathname.startsWith("/dashboard")) return;
+    if (pathname === "/" || pathname.startsWith("/dashboard")) return;
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
   // No mostrar navbar en rutas de dashboard
-  if (pathname.startsWith("/dashboard")) {
+  if (pathname === "/" || pathname.startsWith("/dashboard")) {
     return null;
   }
 

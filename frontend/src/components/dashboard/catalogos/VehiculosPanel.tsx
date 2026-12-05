@@ -123,19 +123,19 @@ export default function VehiculosPanel({ empresas, editable, token }: Props) {
         )}
       </div>
       {transportadores.length === 0 && (
-        <p className="text-sm text-[#6B7F75]">
+        <p className="text-sm text-mute">
           No hay transportadores: marca la empresa transportadora (p. ej. Invergrasas) con el tipo
           «Transportador» en Clientes.
         </p>
       )}
       <FormError message={form ? "" : error} />
       {vehiculos.length > 0 && (
-        <ul className="divide-y divide-[#EEF3F0] rounded-lg border border-[#DDE8E2] bg-white">
+        <ul className="divide-y divide-line rounded-lg border border-line bg-surf">
           {vehiculos.map((v) => (
             <li key={v.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <div>
-                <p className="font-mono text-sm font-bold text-[#17251F]">{v.placa}</p>
-                <p className="text-xs text-[#6B7F75]">
+                <p className="font-mono text-sm font-bold text-ink">{v.placa}</p>
+                <p className="text-xs text-mute">
                   {[v.transportador.razon_social, v.descripcion].filter(Boolean).join(" · ")}
                 </p>
               </div>
@@ -143,7 +143,7 @@ export default function VehiculosPanel({ empresas, editable, token }: Props) {
                 <span className="flex gap-3 text-xs font-semibold">
                   <button
                     type="button"
-                    className="text-[#0F6E2E] hover:underline"
+                    className="text-brand hover:underline"
                     onClick={() =>
                       setForm({
                         id: v.id,
@@ -155,7 +155,7 @@ export default function VehiculosPanel({ empresas, editable, token }: Props) {
                   >
                     Editar
                   </button>
-                  <button type="button" className="text-[#D63A2F] hover:underline" onClick={() => void eliminar(v)}>
+                  <button type="button" className="text-danger hover:underline" onClick={() => void eliminar(v)}>
                     Eliminar
                   </button>
                 </span>

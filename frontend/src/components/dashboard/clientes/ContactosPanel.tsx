@@ -43,7 +43,7 @@ export default function ContactosPanel({ cliente, token, puedeEditar, onCambio }
       )}
       <FormError message={error} />
       {cliente.contactos.length === 0 ? (
-        <p className="rounded-lg border border-[#DDE8E2] bg-white py-8 text-center text-sm text-[#6B7F75]">
+        <p className="rounded-lg border border-line bg-surf py-8 text-center text-sm text-mute">
           Sin contactos registrados.
         </p>
       ) : (
@@ -51,25 +51,25 @@ export default function ContactosPanel({ cliente, token, puedeEditar, onCambio }
           {cliente.contactos.map((contacto) => (
             <li
               key={contacto.id}
-              className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-[#DDE8E2] bg-white p-4"
+              className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-line bg-surf p-4"
             >
               <div>
-                <p className="font-semibold text-[#17251F]">{contacto.nombre}</p>
-                <p className="text-sm text-[#6B7F75]">
+                <p className="font-semibold text-ink">{contacto.nombre}</p>
+                <p className="text-sm text-mute">
                   {[contacto.cargo, sedeNombre(contacto.sede_id)].filter(Boolean).join(" · ")}
                 </p>
-                <p className="text-xs text-[#83948D]">
+                <p className="text-xs text-mute">
                   {[contacto.telefono, contacto.email, contacto.documento].filter(Boolean).join(" · ")}
                 </p>
               </div>
               {puedeEditar && (
                 <div className="flex gap-3 text-xs font-semibold">
-                  <button type="button" className="text-[#0F6E2E] hover:underline" onClick={() => setEditando(contacto)}>
+                  <button type="button" className="text-brand hover:underline" onClick={() => setEditando(contacto)}>
                     Editar
                   </button>
                   <button
                     type="button"
-                    className="text-[#D63A2F] hover:underline"
+                    className="text-danger hover:underline"
                     onClick={() => void desactivar(contacto)}
                   >
                     Desactivar

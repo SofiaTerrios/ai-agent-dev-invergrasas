@@ -54,7 +54,7 @@ export default function HeroSlider() {
     <section className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${slide.gradient} p-7 md:p-10`}>
       <div className="relative z-10 max-w-3xl">
         <span
-          className="inline-flex rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white"
+          className="inline-flex rounded-full border px-3 py-1 text-xs font-semiboldr text-white"
           style={{ borderColor: slide.accent }}
         >
           {slide.tag}
@@ -90,8 +90,8 @@ export default function HeroSlider() {
       </div>
 
       <div className="pointer-events-none absolute inset-0 opacity-20">
-        <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white blur-3xl" />
-        <div className="absolute -bottom-8 left-1/2 h-40 w-40 rounded-full bg-white blur-3xl" />
+        <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-surf blur-3xl" />
+        <div className="absolute -bottom-8 left-1/2 h-40 w-40 rounded-full bg-surf blur-3xl" />
       </div>
     </section>
   );

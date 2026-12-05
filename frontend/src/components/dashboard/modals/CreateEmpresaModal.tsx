@@ -87,21 +87,21 @@ export default function CreateEmpresaModal({
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-40 bg-[#17251F]/50 transition-opacity"
+        className="fixed inset-0 z-40 bg-black/40 transition-opacity"
         onClick={onClose}
       />
 
       {/* Modal */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-lg border border-[#DDE8E2] bg-white shadow-lg">
+        <div className="w-full max-w-md rounded-lg border border-line bg-surf shadow-lg">
           {/* Header */}
-          <div className="border-b border-[#DDE8E2] px-6 py-4">
+          <div className="border-b border-line px-6 py-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#17251F]">Nueva Empresa</h2>
+              <h2 className="text-lg font-bold text-ink">Nueva Empresa</h2>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#6B7F75] hover:bg-[#F1F6F3]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-mute hover:bg-surf2"
                 aria-label="Cerrar modal"
               >
                 ×

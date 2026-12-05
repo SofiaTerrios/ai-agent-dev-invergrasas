@@ -85,8 +85,8 @@ const entero = (valor: string) => (valor.trim() ? Number(valor) : 0);
 const porDefecto = (lista: Cliente[]) =>
   (lista.find((c) => c.nit === NIT_INVERGRASAS) ?? lista[0])?.id ?? "";
 
-const cuadro = "space-y-4 rounded-lg border border-[#DDE8E2] bg-white p-5";
-const titulo = "text-sm font-bold uppercase tracking-[0.14em] text-[#0F6E2E]";
+const cuadro = "space-y-4 rounded-lg border border-line bg-surf p-5";
+const titulo = "text-sm font-bold text-brand";
 
 // Certificado de entrega y/o recolección (IG-39)
 export default function MovimientoForm() {
@@ -321,9 +321,9 @@ export default function MovimientoForm() {
 
   if (emitido) {
     return (
-      <div className="mx-auto max-w-xl space-y-6 rounded-2xl border border-[#DDE8E2] bg-white p-8 text-center">
-        <h2 className="text-2xl font-black text-[#17251F]">Certificado N.º {emitido.numero_formateado} emitido</h2>
-        <p className="text-sm text-[#6B7F75]">
+      <div className="mx-auto max-w-xl space-y-6 rounded-2xl border border-line bg-surf p-8 text-center">
+        <h2 className="text-2xl font-black text-ink">Certificado N.º {emitido.numero_formateado} emitido</h2>
+        <p className="text-sm text-mute">
           {emitido.snapshot.cliente.razon_social} · {emitido.snapshot.sede?.nombre}
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
@@ -340,7 +340,7 @@ export default function MovimientoForm() {
             Nuevo registro
           </Button>
         </div>
-        <Link href="/dashboard/entregas" className="text-sm font-semibold text-[#0F6E2E] hover:underline">
+        <Link href="/dashboard/entregas" className="text-sm font-semibold text-brand hover:underline">
           Ver historial
         </Link>
       </div>
@@ -349,14 +349,14 @@ export default function MovimientoForm() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div className="border-b border-[#DDE8E2] pb-6">
+      <div className="border-b border-line pb-6">
         <Link
           href="/dashboard/entregas"
-          className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86] hover:text-[#0F6E2E]"
+          className="text-sm font-medium text-mute hover:text-brand"
         >
           ← Entregas
         </Link>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F]">Entrega / recolección</h1>
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-ink">Entrega / recolección</h1>
       </div>
 
       <section className={cuadro}>
@@ -397,8 +397,8 @@ export default function MovimientoForm() {
                   key={t.value}
                   className={`cursor-pointer rounded-lg border px-3 py-2 text-sm font-semibold ${
                     tipo === t.value
-                      ? "border-[#0F6E2E] bg-[#E1F5EE] text-[#0F6E2E]"
-                      : "border-[#CFE0D2] text-[#345247]"
+                      ? "border-brand bg-soft text-brand"
+                      : "border-line text-mute"
                   }`}
                 >
                   <input
@@ -420,17 +420,17 @@ export default function MovimientoForm() {
       <section className={cuadro}>
         <h2 className={titulo}>Datos del cliente</h2>
         {cliente ? (
-          <div className="flex flex-wrap items-start justify-between gap-2 rounded-lg bg-[#F8FBF9] p-3">
+          <div className="flex flex-wrap items-start justify-between gap-2 rounded-lg bg-surf2 p-3">
             <div>
-              <p className="font-semibold text-[#17251F]">{cliente.razon_social}</p>
-              <p className="text-xs text-[#6B7F75]">
+              <p className="font-semibold text-ink">{cliente.razon_social}</p>
+              <p className="text-xs text-mute">
                 {cliente.nit ? `NIT ${formatNit(cliente.nit, cliente.dv)}` : "NIT pendiente"}
                 {cliente.registro ? ` · Registro ${cliente.registro}` : ""}
               </p>
             </div>
             <button
               type="button"
-              className="text-sm font-semibold text-[#0F6E2E] hover:underline"
+              className="text-sm font-semibold text-brand hover:underline"
               onClick={() => setCliente(null)}
             >
               Cambiar
@@ -477,7 +477,7 @@ export default function MovimientoForm() {
                 ))}
               </div>
             )}
-            <p className="text-xs text-[#83948D]">
+            <p className="text-xs text-mute">
               Los cambios a estos datos aplican solo a este certificado.
             </p>
           </>
@@ -495,13 +495,13 @@ export default function MovimientoForm() {
           const producto = productos.find((p) => p.id === l.producto_id);
           const opcionesEnvase = entrega(tipo) && producto ? producto.empaques : retornables;
           return (
-            <div key={l.key} className="space-y-3 rounded-lg border border-[#EEF3F0] p-3">
+            <div key={l.key} className="space-y-3 rounded-lg border border-line p-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold text-[#6B7F75]">Línea {i + 1}</p>
+                <p className="text-xs font-bold text-mute">Línea {i + 1}</p>
                 {lineas.length > 1 && (
                   <button
                     type="button"
-                    className="text-xs font-semibold text-[#D63A2F] hover:underline"
+                    className="text-xs font-semibold text-danger hover:underline"
                     onClick={() => setLineas((p) => p.filter((x) => x.key !== l.key))}
                   >
                     Quitar
@@ -596,7 +596,7 @@ export default function MovimientoForm() {
           );
         })}
         {advertencias.map((a) => (
-          <p key={a} className="rounded-lg border border-[#F5D58A] bg-[#FFF8E6] p-3 text-sm text-[#8A5A00]">
+          <p key={a} className="rounded-lg border border-goldf bg-warnbg p-3 text-sm text-warn">
             {a} Se puede emitir igual.
           </p>
         ))}
@@ -621,7 +621,7 @@ export default function MovimientoForm() {
                   </option>
                 ))}
               </select>
-              {contacto?.cargo && <p className="text-xs text-[#6B7F75]">Cargo: {contacto.cargo}</p>}
+              {contacto?.cargo && <p className="text-xs text-mute">Cargo: {contacto.cargo}</p>}
             </div>
             <Button variant="secondary" className="sm:w-auto sm:px-4" onClick={() => setCreandoContacto(true)}>
               Crear contacto
@@ -692,7 +692,7 @@ export default function MovimientoForm() {
           rows={3}
           value={observacion}
           onChange={(e) => setObservacion(e.target.value)}
-          className="w-full rounded-lg border border-[#CFE0D2] px-3 py-2 text-sm"
+          className="w-full rounded-lg border border-line px-3 py-2 text-sm"
         />
       </section>
 

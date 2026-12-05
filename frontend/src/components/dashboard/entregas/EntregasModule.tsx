@@ -47,17 +47,17 @@ export default function EntregasModule() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#DDE8E2] pb-6 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86]">Operaciones</p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F] md:text-4xl">Entregas</h1>
+          <p className="text-sm font-medium text-mute">Operaciones</p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-ink md:text-4xl">Entregas</h1>
         </div>
         <div className="flex flex-wrap gap-3">
           {puede(rol, "informes", "exportar") && <ExportarExcel filtros={aplicados} token={token} />}
           {puede(rol, "movimientos", "crear") && (
             <Link
               href="/dashboard/entregas/nueva"
-              className="inline-flex items-center justify-center rounded-lg bg-[#1A8A3A] px-6 py-2.5 font-semibold text-white hover:bg-[#0F6E2E]"
+              className="inline-flex items-center justify-center rounded-lg bg-brand px-6 py-2.5 font-semibold text-brand-ink hover:brightness-110"
             >
               + Entrega / recolección
             </Link>
@@ -68,7 +68,7 @@ export default function EntregasModule() {
       {puede(rol, "movimientos", "configurarTextos") && <TextosCertificador token={token} />}
 
       <form
-        className="grid grid-cols-1 gap-3 rounded-lg border border-[#DDE8E2] bg-white p-4 sm:grid-cols-2 lg:grid-cols-5"
+        className="grid grid-cols-1 gap-3 rounded-lg border border-line bg-surf p-4 sm:grid-cols-2 lg:grid-cols-5"
         onSubmit={(e) => {
           e.preventDefault();
           setAplicados(filtros);

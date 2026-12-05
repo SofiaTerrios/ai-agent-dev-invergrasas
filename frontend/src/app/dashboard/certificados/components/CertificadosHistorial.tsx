@@ -43,8 +43,8 @@ const FILTROS_VACIOS: Filtros = {
 };
 
 const fieldClass =
-  "w-full rounded-lg border border-[#CFE0D2] bg-white px-3 py-2 text-sm text-[#3A3A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4A017]";
-const th = "px-4 py-3 text-left text-xs font-bold uppercase tracking-[0.14em] text-[#7D8E86]";
+  "w-full rounded-lg border border-line bg-surf px-3 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-goldf";
+const th = "px-4 py-3 text-left text-xs font-bold text-mute";
 
 // Empty filters are not sent
 const variables = (filtros: Filtros) =>
@@ -52,11 +52,11 @@ const variables = (filtros: Filtros) =>
 
 function EstadoBadge({ certificado }: { certificado: Certificado }) {
   return certificado.anulado ? (
-    <span className="rounded-full bg-[#FFF1EE] px-2 py-0.5 text-[11px] font-semibold text-[#C86010]">
+    <span className="rounded-full bg-dangerbg px-2 py-0.5 text-[11px] font-semibold text-warn">
       Anulado
     </span>
   ) : (
-    <span className="rounded-full bg-[#E1F5EE] px-2 py-0.5 text-[11px] font-semibold text-[#0F6E56]">
+    <span className="rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold text-ok">
       Vigente
     </span>
   );
@@ -141,19 +141,19 @@ export default function CertificadosHistorial() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#DDE8E2] pb-6 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86]">
+          <p className="text-sm font-medium text-mute">
             Operaciones
           </p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F] md:text-4xl">
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-ink md:text-4xl">
             Certificados
           </h1>
         </div>
         {puedeGenerar && (
           <Link
             href="/dashboard/certificados/nuevo"
-            className="inline-flex items-center justify-center rounded-lg bg-[#1A8A3A] px-6 py-2.5 font-semibold text-white transition hover:bg-[#0F6E2E]"
+            className="inline-flex items-center justify-center rounded-lg bg-brand px-6 py-2.5 font-semibold text-brand-ink transition hover:brightness-110"
           >
             + Generar certificado
           </Link>
@@ -170,7 +170,7 @@ export default function CertificadosHistorial() {
       )}
 
       <form
-        className="grid grid-cols-1 gap-3 rounded-lg border border-[#DDE8E2] bg-white p-4 sm:grid-cols-2 lg:grid-cols-6"
+        className="grid grid-cols-1 gap-3 rounded-lg border border-line bg-surf p-4 sm:grid-cols-2 lg:grid-cols-6"
         onSubmit={(e) => {
           e.preventDefault();
           aplicar(filtros);
@@ -241,24 +241,24 @@ export default function CertificadosHistorial() {
       </form>
 
       {error ? (
-        <div className="rounded-lg border border-[#F2C8BE] bg-[#FFF1EE] p-4">
-          <p className="text-sm font-semibold text-[#C86010]">{error}</p>
+        <div className="rounded-lg border border-danger/40 bg-dangerbg p-4">
+          <p className="text-sm font-semibold text-warn">{error}</p>
         </div>
       ) : isLoading ? (
-        <p className="py-12 text-center text-sm font-medium text-[#6B7F75]">
+        <p className="py-12 text-center text-sm font-medium text-mute">
           Cargando certificados...
         </p>
       ) : certificados.length === 0 ? (
-        <p className="rounded-lg border border-[#DDE8E2] bg-white py-12 text-center text-sm text-[#6B7F75]">
+        <p className="rounded-lg border border-line bg-surf py-12 text-center text-sm text-mute">
           No hay certificados para mostrar.
         </p>
       ) : (
         <>
-          <p className="text-sm text-[#6B7F75]">{totalCount} certificados</p>
-          <div className="hidden overflow-x-auto rounded-lg border border-[#DDE8E2] bg-white lg:block">
+          <p className="text-sm text-mute">{totalCount} certificados</p>
+          <div className="hidden overflow-x-auto rounded-lg border border-line bg-surf lg:block">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="border-b border-[#DDE8E2] bg-[#F8FBF9]">
+                <tr className="border-b border-line bg-surf2">
                   <th className={th}>Emisión</th>
                   <th className={th}>Tipo</th>
                   <th className={th}>Cliente</th>
@@ -274,8 +274,8 @@ export default function CertificadosHistorial() {
                   <tr
                     key={c.id}
                     onClick={() => setDetalleId(c.id)}
-                    className={`cursor-pointer border-b border-[#DDE8E2] last:border-0 hover:bg-[#F8FBF9] ${
-                      c.anulado ? "text-[#8A9A93]" : "text-[#17251F]"
+                    className={`cursor-pointer border-b border-line last:border-0 hover:bg-surf2 ${
+                      c.anulado ? "text-mute" : "text-ink"
                     }`}
                   >
                     <td className="px-4 py-3 text-sm">{formatFecha(c.fecha_emision)}</td>
@@ -308,18 +308,18 @@ export default function CertificadosHistorial() {
                 key={c.id}
                 type="button"
                 onClick={() => setDetalleId(c.id)}
-                className="block w-full space-y-1 rounded-lg border border-[#DDE8E2] bg-white p-4 text-left"
+                className="block w-full space-y-1 rounded-lg border border-line bg-surf p-4 text-left"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <p className="min-w-0 truncate text-sm font-semibold text-[#17251F]">
+                  <p className="min-w-0 truncate text-sm font-semibold text-ink">
                     {c.empresa_cliente}
                   </p>
                   <EstadoBadge certificado={c} />
                 </div>
-                <p className="text-xs text-[#6B7F75]">
+                <p className="text-xs text-mute">
                   {TIPO_LABELS[c.tipo]} · Lote {c.lote} · {formatFecha(c.fecha_emision)}
                 </p>
-                <p className="text-xs text-[#83948D]">
+                <p className="text-xs text-mute">
                   Vence {formatFecha(c.fecha_vencimiento, true)}
                   {c.empresa ? ` · ${c.empresa.razon_social}` : ""}
                 </p>

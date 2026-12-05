@@ -26,8 +26,8 @@ type Props = {
 function Dato({ label, value }: { label: string; value?: string | null }) {
   return (
     <div>
-      <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7D8E86]">{label}</dt>
-      <dd className="mt-0.5 text-sm text-[#17251F]">{value || "—"}</dd>
+      <dt className="text-xs font-semibold text-mute">{label}</dt>
+      <dd className="mt-0.5 text-sm text-ink">{value || "—"}</dd>
     </div>
   );
 }
@@ -87,17 +87,17 @@ export default function CertificadoDetalleModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-[#17251F]/50" onClick={onClose} />
+      <div className="fixed inset-0 z-40 bg-black/40" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-[#DDE8E2] bg-white shadow-lg">
-          <div className="sticky top-0 flex items-center justify-between border-b border-[#DDE8E2] bg-white px-6 py-4">
-            <h2 className="text-lg font-bold text-[#17251F]">
+        <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-line bg-surf shadow-lg">
+          <div className="sticky top-0 flex items-center justify-between border-b border-line bg-surf px-6 py-4">
+            <h2 className="text-lg font-bold text-ink">
               Certificado {certificado ? `· Lote ${certificado.lote}` : ""}
             </h2>
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#6B7F75] hover:bg-[#F1F6F3]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-mute hover:bg-surf2"
               aria-label="Cerrar"
             >
               ×
@@ -107,12 +107,12 @@ export default function CertificadoDetalleModal({
           <div className="space-y-6 px-6 py-5">
             {!certificado ? (
               error ? <FormError message={error} /> : (
-                <p className="text-sm text-[#6B7F75]">Cargando...</p>
+                <p className="text-sm text-mute">Cargando...</p>
               )
             ) : (
               <>
                 {certificado.anulado && (
-                  <div className="rounded-lg border border-[#F2C8BE] bg-[#FFF1EE] p-4 text-sm text-[#8A3B1F]">
+                  <div className="rounded-lg border border-danger/40 bg-dangerbg p-4 text-sm text-warn">
                     <p className="font-bold">Anulado</p>
                     <p className="mt-1">Motivo: {certificado.motivo_anulacion}</p>
                     <p className="mt-1 text-xs">
@@ -148,18 +148,18 @@ export default function CertificadoDetalleModal({
 
                 <table className="w-full border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-[#DDE8E2] bg-[#F8FBF9] text-left">
-                      <th className="px-3 py-2 font-semibold text-[#345247]">Característica</th>
-                      <th className="px-3 py-2 text-right font-semibold text-[#345247]">
+                    <tr className="border-b border-line bg-surf2 text-left">
+                      <th className="px-3 py-2 font-semibold text-mute">Característica</th>
+                      <th className="px-3 py-2 text-right font-semibold text-mute">
                         Resultado
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     {certificado.parametros.map((p) => (
-                      <tr key={p.nombre} className="border-b border-[#EEF3F0]">
-                        <td className="px-3 py-2 text-[#17251F]">{p.nombre}</td>
-                        <td className="px-3 py-2 text-right text-[#17251F]">
+                      <tr key={p.nombre} className="border-b border-line">
+                        <td className="px-3 py-2 text-ink">{p.nombre}</td>
+                        <td className="px-3 py-2 text-right text-ink">
                           {p.valor.replace(".", ",")}
                         </td>
                       </tr>
@@ -168,7 +168,7 @@ export default function CertificadoDetalleModal({
                 </table>
 
                 {(certificado.reemplaza_id || certificado.reemplazado_por_id) && (
-                  <p className="text-sm text-[#6B7F75]">
+                  <p className="text-sm text-mute">
                     {certificado.reemplaza_id
                       ? "Este certificado corrige uno anulado."
                       : "Este certificado ya fue reemitido con un certificado corregido."}
@@ -176,8 +176,8 @@ export default function CertificadoDetalleModal({
                 )}
 
                 {anulando && (
-                  <div className="space-y-2 rounded-lg border border-[#DDE8E2] p-4">
-                    <label htmlFor="motivo" className="block text-sm font-medium text-[#1B4D1E]">
+                  <div className="space-y-2 rounded-lg border border-line p-4">
+                    <label htmlFor="motivo" className="block text-sm font-medium text-ink">
                       Motivo de la anulación
                     </label>
                     <textarea
@@ -185,10 +185,10 @@ export default function CertificadoDetalleModal({
                       rows={3}
                       value={motivo}
                       onChange={(e) => setMotivo(e.target.value)}
-                      className="w-full rounded-lg border border-[#CFE0D2] px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-line px-3 py-2 text-sm"
                       placeholder="Ej.: lote equivocado"
                     />
-                    <p className="text-xs text-[#83948D]">
+                    <p className="text-xs text-mute">
                       El certificado y su PDF se conservan, marcados como anulados.
                     </p>
                   </div>
@@ -216,7 +216,7 @@ export default function CertificadoDetalleModal({
                       type="button"
                       disabled={motivo.trim().length < 5 || isSaving}
                       onClick={() => void anular()}
-                      className="inline-flex items-center justify-center rounded-lg bg-[#D63A2F] px-6 py-2.5 font-semibold text-white transition hover:bg-[#B52E25] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex items-center justify-center rounded-lg bg-danger px-6 py-2.5 font-semibold text-white transition hover:bg-danger disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isSaving ? "Anulando..." : "Confirmar anulación"}
                     </button>
@@ -224,7 +224,7 @@ export default function CertificadoDetalleModal({
                   {puedeGenerar && certificado.anulado && !certificado.reemplazado_por_id && (
                     <Link
                       href={`/dashboard/certificados/nuevo?reemplaza=${certificado.id}`}
-                      className="inline-flex items-center justify-center rounded-lg border border-[#1A8A3A] px-6 py-2.5 font-semibold text-[#0F6E2E] hover:bg-[#F2FAF4]"
+                      className="inline-flex items-center justify-center rounded-lg border border-brand px-6 py-2.5 font-semibold text-brand hover:bg-surf2"
                     >
                       Duplicar y corregir
                     </Link>

@@ -25,8 +25,8 @@ export default function StepDatosLote({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-[#17251F]">Datos del lote</h2>
-        <p className="mt-1 text-sm text-[#6B7F75]">
+        <h2 className="text-xl font-bold text-ink">Datos del lote</h2>
+        <p className="mt-1 text-sm text-mute">
           Información de trazabilidad del producto
         </p>
       </div>

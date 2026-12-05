@@ -54,7 +54,7 @@ export default function ListaNombres({
             value={nuevo}
             onChange={(e) => setNuevo(e.target.value)}
             placeholder={placeholder}
-            className="flex-1 rounded-lg border border-[#CFE0D2] px-3 py-2.5 text-sm"
+            className="flex-1 rounded-lg border border-line px-3 py-2.5 text-sm"
           />
           <Button type="submit" className="sm:w-auto sm:px-6" disabled={!nuevo.trim()}>
             Agregar
@@ -62,7 +62,7 @@ export default function ListaNombres({
         </form>
       )}
       <FormError message={error} />
-      <ul className="divide-y divide-[#EEF3F0] rounded-lg border border-[#DDE8E2] bg-white">
+      <ul className="divide-y divide-line rounded-lg border border-line bg-surf">
         {items.map((item) => (
           <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
             {editando?.id === item.id ? (
@@ -71,10 +71,10 @@ export default function ListaNombres({
                 autoFocus
                 value={editando.nombre}
                 onChange={(e) => setEditando({ id: item.id, nombre: e.target.value })}
-                className="flex-1 rounded-md border border-[#CFE0D2] px-2 py-1 text-sm"
+                className="flex-1 rounded-md border border-line px-2 py-1 text-sm"
               />
             ) : (
-              <span className="text-sm text-[#17251F]">{item.nombre}</span>
+              <span className="text-sm text-ink">{item.nombre}</span>
             )}
             {editable && (
               <span className="flex gap-3 text-xs font-semibold">
@@ -82,25 +82,25 @@ export default function ListaNombres({
                   <>
                     <button
                       type="button"
-                      className="text-[#0F6E2E] hover:underline"
+                      className="text-brand hover:underline"
                       onClick={async () => {
                         if (await ejecutar(() => onRenombrar(item.id, editando.nombre))) setEditando(null);
                       }}
                     >
                       Guardar
                     </button>
-                    <button type="button" className="text-[#6B7F75] hover:underline" onClick={() => setEditando(null)}>
+                    <button type="button" className="text-mute hover:underline" onClick={() => setEditando(null)}>
                       Cancelar
                     </button>
                   </>
                 ) : (
                   <>
-                    <button type="button" className="text-[#0F6E2E] hover:underline" onClick={() => setEditando(item)}>
+                    <button type="button" className="text-brand hover:underline" onClick={() => setEditando(item)}>
                       Editar
                     </button>
                     <button
                       type="button"
-                      className="text-[#D63A2F] hover:underline"
+                      className="text-danger hover:underline"
                       onClick={() => void ejecutar(() => onEliminar(item.id))}
                     >
                       Eliminar

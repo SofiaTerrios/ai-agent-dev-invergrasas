@@ -152,7 +152,7 @@ export default function ClienteForm({
             disabled={disabled}
           />
           {dv && (
-            <p className="mt-1 text-xs text-[#6B7F75]">
+            <p className="mt-1 text-xs text-mute">
               Dígito de verificación: <strong>{dv}</strong>
             </p>
           )}
@@ -178,7 +178,7 @@ export default function ClienteForm({
         <legend className={labelClass}>Tipo de empresa</legend>
         <div className="flex flex-wrap gap-4">
           {TIPOS_EMPRESA.map((tipo) => (
-            <label key={tipo.value} className="flex items-center gap-2 text-sm text-[#17251F]">
+            <label key={tipo.value} className="flex items-center gap-2 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={datos.tipos.includes(tipo.value)}
@@ -194,8 +194,8 @@ export default function ClienteForm({
       </fieldset>
 
       {nuevo && (
-        <fieldset className="space-y-3 rounded-lg border border-[#DDE8E2] p-4">
-          <legend className="px-1 text-sm font-semibold text-[#17251F]">
+        <fieldset className="space-y-3 rounded-lg border border-line p-4">
+          <legend className="px-1 text-sm font-semibold text-ink">
             Local de esta empresa (sede principal)
           </legend>
           <SedeCampos

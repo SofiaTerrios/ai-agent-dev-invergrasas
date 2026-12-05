@@ -52,13 +52,13 @@ export default function ClienteBuscador({ empresaId, token, onSelect }: Props) {
           setTexto(e.target.value);
           setAbierto(true);
         }}
-        className="w-full rounded-lg border border-[#CFE0D2] bg-white px-3 py-2.5 text-[#3A3A3A] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
+        className="w-full rounded-lg border border-line bg-surf px-3 py-2.5 text-ink shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goldf"
       />
       {abierto && visibles.length > 0 && (
         <ul
           id="buscar-cliente-opciones"
           role="listbox"
-          className="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto rounded-lg border border-[#DDE8E2] bg-white py-1 shadow-lg"
+          className="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto rounded-lg border border-line bg-surf py-1 shadow-lg"
         >
           {visibles.map((cliente) => (
             <li
@@ -71,11 +71,11 @@ export default function ClienteBuscador({ empresaId, token, onSelect }: Props) {
                 setTexto("");
                 setAbierto(false);
               }}
-              className="cursor-pointer px-3 py-2 text-sm hover:bg-[#F1F6F3]"
+              className="cursor-pointer px-3 py-2 text-sm hover:bg-surf2"
             >
-              <span className="font-semibold text-[#17251F]">{cliente.razon_social}</span>
+              <span className="font-semibold text-ink">{cliente.razon_social}</span>
               {cliente.nit && (
-                <span className="ml-2 text-[#6B7F75]">NIT {formatNit(cliente.nit, cliente.dv)}</span>
+                <span className="ml-2 text-mute">NIT {formatNit(cliente.nit, cliente.dv)}</span>
               )}
             </li>
           ))}

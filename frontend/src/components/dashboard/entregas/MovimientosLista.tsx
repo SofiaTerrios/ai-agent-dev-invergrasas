@@ -32,7 +32,7 @@ type Props = {
   limite?: number;
 };
 
-const th = "px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.12em] text-[#7D8E86]";
+const th = "px-3 py-3 text-left text-xs font-bold text-mute";
 
 // Empty filters are not sent
 const variables = (filtros: FiltrosMovimientos) =>
@@ -49,9 +49,9 @@ const resumenLineas = (m: Movimiento) =>
 
 function Estado({ anulado }: { anulado: boolean }) {
   return anulado ? (
-    <span className="rounded-full bg-[#FFF1EE] px-2 py-0.5 text-[11px] font-semibold text-[#C86010]">Anulado</span>
+    <span className="rounded-full bg-dangerbg px-2 py-0.5 text-[11px] font-semibold text-warn">Anulado</span>
   ) : (
-    <span className="rounded-full bg-[#E1F5EE] px-2 py-0.5 text-[11px] font-semibold text-[#0F6E56]">Vigente</span>
+    <span className="rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold text-ok">Vigente</span>
   );
 }
 
@@ -92,22 +92,22 @@ export default function MovimientosLista({ filtros, token, rol, limite }: Props)
     if (token) void fetchPagina();
   }, [token, fetchPagina]);
 
-  if (cargando) return <p className="py-8 text-center text-sm text-[#6B7F75]">Cargando movimientos...</p>;
+  if (cargando) return <p className="py-8 text-center text-sm text-mute">Cargando movimientos...</p>;
 
   return (
     <div className="space-y-3">
       <FormError message={error} />
       {movimientos.length === 0 ? (
-        <p className="rounded-lg border border-[#DDE8E2] bg-white py-8 text-center text-sm text-[#6B7F75]">
+        <p className="rounded-lg border border-line bg-surf py-8 text-center text-sm text-mute">
           No hay entregas ni recolecciones para mostrar.
         </p>
       ) : (
         <>
-          {!limite && <p className="text-sm text-[#6B7F75]">{totalCount} movimientos</p>}
-          <div className="hidden overflow-x-auto rounded-lg border border-[#DDE8E2] bg-white lg:block">
+          {!limite && <p className="text-sm text-mute">{totalCount} movimientos</p>}
+          <div className="hidden overflow-x-auto rounded-lg border border-line bg-surf lg:block">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="border-b border-[#DDE8E2] bg-[#F8FBF9]">
+                <tr className="border-b border-line bg-surf2">
                   <th className={th}>Fecha</th>
                   <th className={th}>N.º</th>
                   <th className={th}>Tipo</th>
@@ -123,8 +123,8 @@ export default function MovimientosLista({ filtros, token, rol, limite }: Props)
                   <tr
                     key={m.id}
                     onClick={() => setDetalle(m)}
-                    className={`cursor-pointer border-b border-[#EEF3F0] text-sm last:border-0 hover:bg-[#F8FBF9] ${
-                      m.anulado ? "text-[#8A9A93]" : "text-[#17251F]"
+                    className={`cursor-pointer border-b border-line text-sm last:border-0 hover:bg-surf2 ${
+                      m.anulado ? "text-mute" : "text-ink"
                     }`}
                   >
                     <td className="px-3 py-3 whitespace-nowrap">{formatFechaCorta(m.fecha)}</td>
@@ -135,7 +135,7 @@ export default function MovimientosLista({ filtros, token, rol, limite }: Props)
                     </td>
                     <td className="px-3 py-3">{TIPO_MOVIMIENTO_LABEL[m.tipo]}</td>
                     <td className="px-3 py-3 font-semibold">{m.snapshot.cliente.razon_social}</td>
-                    <td className="max-w-xs px-3 py-3 text-xs text-[#486358]">{resumenLineas(m)}</td>
+                    <td className="max-w-xs px-3 py-3 text-xs text-mute">{resumenLineas(m)}</td>
                     <td className="px-3 py-3">{m.snapshot.conductor.nombre}</td>
                     <td className="px-3 py-3">{m.snapshot.contacto?.nombre ?? "—"}</td>
                     <td className="px-3 py-3">
@@ -152,18 +152,18 @@ export default function MovimientosLista({ filtros, token, rol, limite }: Props)
                 key={m.id}
                 type="button"
                 onClick={() => setDetalle(m)}
-                className="block w-full space-y-1 rounded-lg border border-[#DDE8E2] bg-white p-4 text-left"
+                className="block w-full space-y-1 rounded-lg border border-line bg-surf p-4 text-left"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <p className="min-w-0 truncate text-sm font-semibold text-[#17251F]">
+                  <p className="min-w-0 truncate text-sm font-semibold text-ink">
                     {m.snapshot.cliente.razon_social}
                   </p>
                   <Estado anulado={m.anulado} />
                 </div>
-                <p className="text-xs text-[#6B7F75]">
+                <p className="text-xs text-mute">
                   {TIPO_MOVIMIENTO_LABEL[m.tipo]} · N.º {m.numero_formateado} · {formatFechaCorta(m.fecha)}
                 </p>
-                <p className="text-xs text-[#83948D]">{resumenLineas(m)}</p>
+                <p className="text-xs text-mute">{resumenLineas(m)}</p>
               </button>
             ))}
           </div>

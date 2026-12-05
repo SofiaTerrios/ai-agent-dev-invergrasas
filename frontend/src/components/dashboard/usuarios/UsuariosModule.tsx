@@ -29,16 +29,16 @@ type Dialog =
   | { tipo: "password"; usuario: Usuario }
   | null;
 
-const th = "px-4 py-3 text-left text-xs font-bold uppercase tracking-[0.18em] text-[#7D8E86]";
+const th = "px-4 py-3 text-left text-xs font-bold text-mute";
 const actionClass = "text-xs font-semibold hover:underline disabled:opacity-50";
 
 function EstadoBadge({ usuario }: { usuario: Usuario }) {
   return usuario.activo ? (
-    <span className="rounded-full bg-[#E1F5EE] px-2 py-0.5 text-[11px] font-semibold text-[#0F6E56]">
+    <span className="rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold text-ok">
       Activo
     </span>
   ) : (
-    <span className="rounded-full bg-[#FFF1EE] px-2 py-0.5 text-[11px] font-semibold text-[#C86010]">
+    <span className="rounded-full bg-dangerbg px-2 py-0.5 text-[11px] font-semibold text-warn">
       Desactivado
     </span>
   );
@@ -125,8 +125,8 @@ export default function UsuariosModule() {
 
   if (!puedeGestionar) {
     return (
-      <div className="rounded-lg border border-[#F2C8BE] bg-[#FFF1EE] p-8">
-        <p className="text-sm font-semibold text-[#C86010]">
+      <div className="rounded-lg border border-danger/40 bg-dangerbg p-8">
+        <p className="text-sm font-semibold text-warn">
           No tienes permisos para acceder a este módulo. Solo el Super Administrador gestiona
           usuarios.
         </p>
@@ -140,21 +140,21 @@ export default function UsuariosModule() {
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          className={`${actionClass} text-[#0F6E2E]`}
+          className={`${actionClass} text-brand`}
           onClick={() => setDialog({ tipo: "form", usuario })}
         >
           Editar
         </button>
         <button
           type="button"
-          className={`${actionClass} text-[#2F6FB0]`}
+          className={`${actionClass} text-info`}
           onClick={() => setDialog({ tipo: "password", usuario })}
         >
           Contraseña
         </button>
         <button
           type="button"
-          className={`${actionClass} ${usuario.activo ? "text-[#D63A2F]" : "text-[#0F6E2E]"}`}
+          className={`${actionClass} ${usuario.activo ? "text-danger" : "text-brand"}`}
           onClick={() => setDialog({ tipo: "estado", usuario })}
           disabled={esUnoMismo && usuario.activo}
           title={esUnoMismo && usuario.activo ? "No puedes desactivar tu propio usuario" : undefined}
@@ -170,12 +170,12 @@ export default function UsuariosModule() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#DDE8E2] pb-6 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86]">
+          <p className="text-sm font-medium text-mute">
             Administración
           </p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F] md:text-4xl">
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-ink md:text-4xl">
             Usuarios
           </h1>
         </div>
@@ -185,10 +185,10 @@ export default function UsuariosModule() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[#6B7F75]">
+        <p className="text-sm text-mute">
           {totalCount} {incluirInactivos ? "usuarios en total" : "usuarios activos"}
         </p>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-[#17251F]">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-ink">
           <input
             type="checkbox"
             checked={incluirInactivos}
@@ -196,28 +196,28 @@ export default function UsuariosModule() {
               setIsLoading(true);
               setIncluirInactivos(e.target.checked);
             }}
-            className="h-4 w-4 accent-[#0F6E2E]"
+            className="h-4 w-4 accent-brand"
           />
           Mostrar desactivados
         </label>
       </div>
 
       {error ? (
-        <div className="rounded-lg border border-[#F2C8BE] bg-[#FFF1EE] p-4">
-          <p className="text-sm font-semibold text-[#C86010]">{error}</p>
+        <div className="rounded-lg border border-danger/40 bg-dangerbg p-4">
+          <p className="text-sm font-semibold text-warn">{error}</p>
         </div>
       ) : isLoading ? (
-        <p className="py-12 text-center text-sm font-medium text-[#6B7F75]">Cargando usuarios...</p>
+        <p className="py-12 text-center text-sm font-medium text-mute">Cargando usuarios...</p>
       ) : usuarios.length === 0 ? (
-        <p className="rounded-lg border border-[#DDE8E2] bg-white py-12 text-center text-sm text-[#6B7F75]">
+        <p className="rounded-lg border border-line bg-surf py-12 text-center text-sm text-mute">
           No hay usuarios para mostrar.
         </p>
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-lg border border-[#DDE8E2] bg-white md:block">
+          <div className="hidden overflow-x-auto rounded-lg border border-line bg-surf md:block">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="border-b border-[#DDE8E2] bg-[#F8FBF9]">
+                <tr className="border-b border-line bg-surf2">
                   <th className={th}>Usuario</th>
                   <th className={th}>Rol</th>
                   <th className={th}>Empresas</th>
@@ -227,13 +227,13 @@ export default function UsuariosModule() {
               </thead>
               <tbody>
                 {usuarios.map((usuario) => (
-                  <tr key={usuario.id} className="border-b border-[#DDE8E2] last:border-0">
+                  <tr key={usuario.id} className="border-b border-line last:border-0">
                     <td className="px-4 py-3">
-                      <p className="text-sm font-semibold text-[#17251F]">{usuario.nombre}</p>
-                      <p className="text-xs text-[#6B7F75]">{usuario.email}</p>
+                      <p className="text-sm font-semibold text-ink">{usuario.nombre}</p>
+                      <p className="text-xs text-mute">{usuario.email}</p>
                     </td>
-                    <td className="px-4 py-3 text-sm text-[#345247]">{rolLabel(usuario.rol)}</td>
-                    <td className="max-w-[240px] px-4 py-3 text-sm text-[#6B7F75]">
+                    <td className="px-4 py-3 text-sm text-mute">{rolLabel(usuario.rol)}</td>
+                    <td className="max-w-[240px] px-4 py-3 text-sm text-mute">
                       {empresasLabel(usuario)}
                     </td>
                     <td className="px-4 py-3">
@@ -250,16 +250,16 @@ export default function UsuariosModule() {
             {usuarios.map((usuario) => (
               <article
                 key={usuario.id}
-                className="space-y-2 rounded-lg border border-[#DDE8E2] bg-white p-4"
+                className="space-y-2 rounded-lg border border-line bg-surf p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[#17251F]">{usuario.nombre}</p>
-                    <p className="truncate text-xs text-[#6B7F75]">{usuario.email}</p>
+                    <p className="truncate text-sm font-semibold text-ink">{usuario.nombre}</p>
+                    <p className="truncate text-xs text-mute">{usuario.email}</p>
                   </div>
                   <EstadoBadge usuario={usuario} />
                 </div>
-                <p className="text-xs text-[#345247]">
+                <p className="text-xs text-mute">
                   {rolLabel(usuario.rol)} · {empresasLabel(usuario)}
                 </p>
                 {acciones(usuario)}
@@ -300,15 +300,15 @@ export default function UsuariosModule() {
 
       {(dialog?.tipo === "estado" || dialog?.tipo === "password") && (
         <>
-          <div className="fixed inset-0 z-40 bg-[#17251F]/50" onClick={closeDialog} />
+          <div className="fixed inset-0 z-40 bg-black/40" onClick={closeDialog} />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="w-full max-w-sm space-y-4 rounded-lg border border-[#DDE8E2] bg-white p-6 shadow-lg">
+            <div className="w-full max-w-sm space-y-4 rounded-lg border border-line bg-surf p-6 shadow-lg">
               {dialog.tipo === "estado" ? (
                 <>
-                  <h2 className="text-lg font-bold text-[#17251F]">
+                  <h2 className="text-lg font-bold text-ink">
                     {dialog.usuario.activo ? "Desactivar usuario" : "Reactivar usuario"}
                   </h2>
-                  <p className="text-sm text-[#6B7F75]">
+                  <p className="text-sm text-mute">
                     {dialog.usuario.activo
                       ? `${dialog.usuario.nombre} no podrá iniciar sesión. Sus registros se conservan.`
                       : `${dialog.usuario.nombre} podrá volver a iniciar sesión.`}
@@ -316,8 +316,8 @@ export default function UsuariosModule() {
                 </>
               ) : (
                 <>
-                  <h2 className="text-lg font-bold text-[#17251F]">Restablecer contraseña</h2>
-                  <p className="text-sm text-[#6B7F75]">
+                  <h2 className="text-lg font-bold text-ink">Restablecer contraseña</h2>
+                  <p className="text-sm text-mute">
                     {dialog.usuario.nombre} deberá cambiarla al ingresar.
                   </p>
                   <Input

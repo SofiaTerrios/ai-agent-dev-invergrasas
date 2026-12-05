@@ -14,20 +14,20 @@ const ANCHOS = { md: "max-w-md", lg: "max-w-lg", "2xl": "max-w-2xl" };
 export default function Modal({ titulo, onClose, children, ancho = "lg" }: Props) {
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-[#17251F]/50" onClick={onClose} />
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-40 bg-black/40" onClick={onClose} />
+      <div className="pointer-events-none fixed inset-0 z-50 flex justify-end">
         <div
           role="dialog"
           aria-modal="true"
           aria-label={titulo}
-          className={`w-full ${ANCHOS[ancho]} max-h-[90vh] overflow-y-auto rounded-lg border border-[#DDE8E2] bg-white shadow-lg`}
+          className={`ig-drawer pointer-events-auto h-full w-full ${ANCHOS[ancho]} overflow-y-auto border-l border-line bg-surf shadow-2xl`}
         >
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#DDE8E2] bg-white px-6 py-4">
-            <h2 className="text-lg font-bold text-[#17251F]">{titulo}</h2>
+          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surf px-6 py-4">
+            <h2 className="text-lg font-bold text-ink">{titulo}</h2>
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#6B7F75] hover:bg-[#F1F6F3]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-mute hover:bg-surf2"
               aria-label="Cerrar"
             >
               ×

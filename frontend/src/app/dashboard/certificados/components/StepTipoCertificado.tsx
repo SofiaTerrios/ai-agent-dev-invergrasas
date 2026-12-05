@@ -16,8 +16,8 @@ export default function StepTipoCertificado({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-[#17251F]">Tipo de certificado</h2>
-        <p className="mt-1 text-sm text-[#6B7F75]">
+        <h2 className="text-xl font-bold text-ink">Tipo de certificado</h2>
+        <p className="mt-1 text-sm text-mute">
           Selecciona el producto para el cual deseas generar el certificado
         </p>
       </div>
@@ -26,17 +26,17 @@ export default function StepTipoCertificado({
         <button
           type="button"
           onClick={() => onSelect("oleina")}
-          className={`group relative flex flex-col items-center justify-center rounded-xl border-2 p-8 transition-all hover:border-[#1A8A3A] hover:bg-[#F2FAF4] ${
+          className={`group relative flex flex-col items-center justify-center rounded-xl border-2 p-8 transition-all hover:border-brand hover:bg-surf2 ${
             selected === "oleina"
-              ? "border-[#1A8A3A] bg-[#F2FAF4] ring-2 ring-[#1A8A3A] ring-offset-2"
-              : "border-[#DDE8E2] bg-white"
+              ? "border-brand bg-surf2 ring-2 ring-brand ring-offset-2"
+              : "border-line bg-surf"
           }`}
         >
           <div className="mb-4 text-4xl">🟡</div>
-          <h3 className="text-lg font-black text-[#17251F]">Oleína</h3>
-          <p className="mt-1 text-sm font-medium text-[#6B7F75]">de Palma</p>
+          <h3 className="text-lg font-black text-ink">Oleína</h3>
+          <p className="mt-1 text-sm font-medium text-mute">de Palma</p>
           {selected === "oleina" && (
-            <div className="absolute top-3 right-3 text-[#1A8A3A]">
+            <div className="absolute top-3 right-3 text-brand">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -56,17 +56,17 @@ export default function StepTipoCertificado({
         <button
           type="button"
           onClick={() => onSelect("rbd")}
-          className={`group relative flex flex-col items-center justify-center rounded-xl border-2 p-8 transition-all hover:border-[#1A8A3A] hover:bg-[#F2FAF4] ${
+          className={`group relative flex flex-col items-center justify-center rounded-xl border-2 p-8 transition-all hover:border-brand hover:bg-surf2 ${
             selected === "rbd"
-              ? "border-[#1A8A3A] bg-[#F2FAF4] ring-2 ring-[#1A8A3A] ring-offset-2"
-              : "border-[#DDE8E2] bg-white"
+              ? "border-brand bg-surf2 ring-2 ring-brand ring-offset-2"
+              : "border-line bg-surf"
           }`}
         >
           <div className="mb-4 text-4xl">🟠</div>
-          <h3 className="text-lg font-black text-[#17251F]">RBD</h3>
-          <p className="mt-1 text-sm font-medium text-[#6B7F75]">Refinado</p>
+          <h3 className="text-lg font-black text-ink">RBD</h3>
+          <p className="mt-1 text-sm font-medium text-mute">Refinado</p>
           {selected === "rbd" && (
-            <div className="absolute top-3 right-3 text-[#1A8A3A]">
+            <div className="absolute top-3 right-3 text-brand">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -85,7 +85,7 @@ export default function StepTipoCertificado({
       </div>
 
       {error && (
-        <p className="text-center text-sm font-medium text-red-600">{error}</p>
+        <p className="text-center text-sm font-medium text-danger">{error}</p>
       )}
     </div>
   );

@@ -40,24 +40,24 @@ export default function TextosCertificador({ token }: { token?: string | null })
   };
 
   return (
-    <div className="rounded-lg border border-[#DDE8E2] bg-white p-4">
+    <div className="rounded-lg border border-line bg-surf p-4">
       <button
         type="button"
         onClick={() => setAbierto(!abierto)}
-        className="text-sm font-semibold text-[#0F6E2E] hover:underline"
+        className="text-sm font-semibold text-brand hover:underline"
         aria-expanded={abierto}
       >
         {abierto ? "▾" : "▸"} Textos del certificado
       </button>
       {abierto && (
         <div className="mt-4 space-y-4">
-          <p className="text-xs text-[#83948D]">
+          <p className="text-xs text-mute">
             El texto legal lo define el negocio. Los certificados ya emitidos conservan el texto con
             el que salieron.
           </p>
           {textos.map((t) => (
             <div key={t.tipo} className="space-y-2">
-              <label htmlFor={`texto-${t.tipo}`} className="block text-sm font-medium text-[#1B4D1E]">
+              <label htmlFor={`texto-${t.tipo}`} className="block text-sm font-medium text-ink">
                 {TIPO_MOVIMIENTO_LABEL[t.tipo]}
               </label>
               <textarea
@@ -67,13 +67,13 @@ export default function TextosCertificador({ token }: { token?: string | null })
                 onChange={(e) =>
                   setTextos((prev) => prev.map((x) => (x.tipo === t.tipo ? { ...x, texto: e.target.value } : x)))
                 }
-                className="w-full rounded-lg border border-[#CFE0D2] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-line px-3 py-2 text-sm"
               />
               <div className="flex items-center gap-3">
                 <Button variant="secondary" className="w-auto px-4" onClick={() => void guardar(t)}>
                   Guardar
                 </Button>
-                {guardado === t.tipo && <span className="text-xs text-[#0F6E56]">Guardado</span>}
+                {guardado === t.tipo && <span className="text-xs text-ok">Guardado</span>}
               </div>
             </div>
           ))}

@@ -47,7 +47,7 @@ function Tipos({ tipos }: { tipos: TipoEmpresa[] }) {
   return (
     <span className="flex flex-wrap gap-1">
       {tipos.map((tipo) => (
-        <span key={tipo} className="rounded-full bg-[#EEF3F0] px-2 py-0.5 text-[11px] font-semibold text-[#345247]">
+        <span key={tipo} className="rounded-full bg-line px-2 py-0.5 text-[11px] font-semibold text-mute">
           {TIPO_LABEL[tipo]}
         </span>
       ))}
@@ -57,7 +57,7 @@ function Tipos({ tipos }: { tipos: TipoEmpresa[] }) {
 
 function Incompleto() {
   return (
-    <span className="rounded-full bg-[#FFF1EE] px-2 py-0.5 text-[11px] font-semibold text-[#C86010]">
+    <span className="rounded-full bg-dangerbg px-2 py-0.5 text-[11px] font-semibold text-warn">
       Datos incompletos
     </span>
   );
@@ -159,10 +159,10 @@ export default function ClientesModule() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#DDE8E2] pb-6 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86]">Administración</p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F] md:text-4xl">Clientes</h1>
+          <p className="text-sm font-medium text-mute">Administración</p>
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-ink md:text-4xl">Clientes</h1>
         </div>
         {empresas && empresas.length > 1 && (
           <div className="space-y-1.5 md:w-72">
@@ -191,12 +191,12 @@ export default function ClientesModule() {
       </div>
 
       {empresas?.length === 0 ? (
-        <p className="rounded-lg border border-[#DDE8E2] bg-white p-6 text-sm text-[#6B7F75]">
+        <p className="rounded-lg border border-line bg-surf p-6 text-sm text-mute">
           No estás asociado a ninguna empresa. Pide al Super Administrador que te asigne una.
         </p>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 rounded-lg border border-[#DDE8E2] bg-white p-4 md:grid-cols-[1fr_auto] md:items-end">
+          <div className="grid grid-cols-1 gap-4 rounded-lg border border-line bg-surf p-4 md:grid-cols-[1fr_auto] md:items-end">
             <ClienteBuscador empresaId={empresaId} token={token} onSelect={(c) => abrir(c)} />
             {puedeEditar && (
               <Button className="md:w-auto md:px-6" onClick={() => setVista({ tipo: "nuevo" })}>
@@ -206,8 +206,8 @@ export default function ClientesModule() {
           </div>
 
           {vista.tipo === "nuevo" && (
-            <section className="space-y-4 rounded-lg border border-[#DDE8E2] bg-white p-5">
-              <h2 className="text-lg font-bold text-[#17251F]">Crear empresa nueva</h2>
+            <section className="space-y-4 rounded-lg border border-line bg-surf p-5">
+              <h2 className="text-lg font-bold text-ink">Crear empresa nueva</h2>
               <ClienteForm
                 empresaId={empresaId}
                 actividades={actividades}
@@ -223,11 +223,11 @@ export default function ClientesModule() {
           )}
 
           {vista.tipo === "detalle" && (
-            <section className="space-y-4 rounded-lg border border-[#DDE8E2] bg-white p-5">
+            <section className="space-y-4 rounded-lg border border-line bg-surf p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <h2 className="text-xl font-bold text-[#17251F]">{vista.cliente.razon_social}</h2>
-                  <p className="text-sm text-[#6B7F75]">
+                  <h2 className="text-xl font-bold text-ink">{vista.cliente.razon_social}</h2>
+                  <p className="text-sm text-mute">
                     {vista.cliente.nit ? `NIT ${formatNit(vista.cliente.nit, vista.cliente.dv)}` : "NIT pendiente"}
                     {vista.cliente.ciudad ? ` · ${vista.cliente.ciudad.nombre}` : ""}
                   </p>
@@ -238,17 +238,17 @@ export default function ClientesModule() {
                 </div>
                 <div className="flex gap-3 text-sm font-semibold">
                   {puedeEditar && (
-                    <button type="button" className="text-[#D63A2F] hover:underline" onClick={() => void eliminar(vista.cliente)}>
+                    <button type="button" className="text-danger hover:underline" onClick={() => void eliminar(vista.cliente)}>
                       Eliminar
                     </button>
                   )}
-                  <button type="button" className="text-[#6B7F75] hover:underline" onClick={() => setVista({ tipo: "lista" })}>
+                  <button type="button" className="text-mute hover:underline" onClick={() => setVista({ tipo: "lista" })}>
                     Cerrar
                   </button>
                 </div>
               </div>
 
-              <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-[#DDE8E2]">
+              <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-line">
                 {(
                   [
                     ["datos", "Datos"],
@@ -265,7 +265,7 @@ export default function ClientesModule() {
                     aria-selected={pestana === id}
                     onClick={() => setPestana(id)}
                     className={`-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm font-semibold ${
-                      pestana === id ? "border-[#0F6E2E] text-[#0F6E2E]" : "border-transparent text-[#6B7F75]"
+                      pestana === id ? "border-brand text-brand" : "border-transparent text-mute"
                     }`}
                   >
                     {label}
@@ -318,7 +318,7 @@ export default function ClientesModule() {
 
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-[#6B7F75]">{totalCount} clientes</p>
+              <p className="text-sm text-mute">{totalCount} clientes</p>
               <div className="w-56">
                 <select
                   aria-label="Filtrar por tipo"
@@ -340,23 +340,23 @@ export default function ClientesModule() {
             </div>
             <FormError message={error} />
             {cargando ? (
-              <p className="py-8 text-center text-sm text-[#6B7F75]">Cargando clientes...</p>
+              <p className="py-8 text-center text-sm text-mute">Cargando clientes...</p>
             ) : clientes.length === 0 ? (
-              <p className="rounded-lg border border-[#DDE8E2] bg-white py-8 text-center text-sm text-[#6B7F75]">
+              <p className="rounded-lg border border-line bg-surf py-8 text-center text-sm text-mute">
                 No hay clientes registrados.
               </p>
             ) : (
-              <ul className="divide-y divide-[#EEF3F0] rounded-lg border border-[#DDE8E2] bg-white">
+              <ul className="divide-y divide-line rounded-lg border border-line bg-surf">
                 {clientes.map((cliente) => (
                   <li key={cliente.id}>
                     <button
                       type="button"
                       onClick={() => abrir(cliente)}
-                      className="flex w-full flex-col gap-1 px-4 py-3 text-left hover:bg-[#F8FBF9] md:flex-row md:items-center md:justify-between"
+                      className="flex w-full flex-col gap-1 px-4 py-3 text-left hover:bg-surf2 md:flex-row md:items-center md:justify-between"
                     >
                       <span>
-                        <span className="block font-semibold text-[#17251F]">{cliente.razon_social}</span>
-                        <span className="block text-xs text-[#6B7F75]">
+                        <span className="block font-semibold text-ink">{cliente.razon_social}</span>
+                        <span className="block text-xs text-mute">
                           {cliente.nit ? `NIT ${formatNit(cliente.nit, cliente.dv)}` : "NIT pendiente"}
                           {cliente.ciudad ? ` · ${cliente.ciudad.nombre}` : ""} · {cliente.sedes.length} sede
                           {cliente.sedes.length === 1 ? "" : "s"}

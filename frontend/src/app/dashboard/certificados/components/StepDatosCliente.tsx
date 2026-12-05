@@ -24,7 +24,7 @@ interface StepDatosClienteProps {
 }
 
 const selectClassName =
-  "w-full rounded-lg border border-[#CFE0D2] bg-white px-3 py-2.5 text-[#3A3A3A] shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] disabled:bg-[#F8FBF9]";
+  "w-full rounded-lg border border-line bg-surf px-3 py-2.5 text-ink shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goldf disabled:bg-surf2";
 
 export default function StepDatosCliente({
   token,
@@ -83,15 +83,15 @@ export default function StepDatosCliente({
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-xl font-bold text-[#17251F]">Datos del cliente</h2>
-        <p className="mt-1 text-sm text-[#6B7F75]">
+        <h2 className="text-xl font-bold text-ink">Datos del cliente</h2>
+        <p className="mt-1 text-sm text-mute">
           Ingresa la información de la empresa destinataria
         </p>
       </div>
 
       <div className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="empresa_id" className="block text-sm font-medium text-[#1B4D1E]">
+          <label htmlFor="empresa_id" className="block text-sm font-medium text-ink">
             Empresa emisora
           </label>
           <select
@@ -99,7 +99,7 @@ export default function StepDatosCliente({
             value={empresa_id}
             onChange={(e) => onChange({ empresa_id: e.target.value, cliente_id: "" })}
             disabled={loadingEmpresas}
-            className={`${selectClassName} ${errors.empresa_id ? "border-red-500" : ""}`}
+            className={`${selectClassName} ${errors.empresa_id ? "border-danger" : ""}`}
             required
           >
             <option value="">
@@ -111,12 +111,12 @@ export default function StepDatosCliente({
               </option>
             ))}
           </select>
-          {errors.empresa_id && <p className="text-xs text-red-600">{errors.empresa_id}</p>}
+          {errors.empresa_id && <p className="text-xs text-danger">{errors.empresa_id}</p>}
         </div>
 
         {clientes.length > 0 && (
           <div className="space-y-1.5">
-            <label htmlFor="cliente_id" className="block text-sm font-medium text-[#1B4D1E]">
+            <label htmlFor="cliente_id" className="block text-sm font-medium text-ink">
               Cliente registrado (opcional)
             </label>
             <select

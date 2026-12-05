@@ -91,36 +91,36 @@ export default function SedesPanel({ cliente, actividades, token, puedeEditar, o
       <FormError message={editando === undefined ? error : ""} />
       <ul className="space-y-3">
         {cliente.sedes.map((sede) => (
-          <li key={sede.id} className="rounded-lg border border-[#DDE8E2] bg-white p-4">
+          <li key={sede.id} className="rounded-lg border border-line bg-surf p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="font-semibold text-[#17251F]">
+                <p className="font-semibold text-ink">
                   {sede.nombre}
                   {sede.principal && (
-                    <span className="ml-2 rounded-full bg-[#E1F5EE] px-2 py-0.5 text-[11px] font-semibold text-[#0F6E56]">
+                    <span className="ml-2 rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold text-ok">
                       Principal
                     </span>
                   )}
                 </p>
-                <p className="mt-1 text-sm text-[#6B7F75]">
+                <p className="mt-1 text-sm text-mute">
                   {[sede.direccion ?? "Dirección pendiente", sede.barrio, sede.localidad, sede.ciudad?.nombre]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
-                <p className="text-xs text-[#83948D]">
+                <p className="text-xs text-mute">
                   {[sede.actividad_economica?.nombre, sede.telefono, sede.email].filter(Boolean).join(" · ")}
                 </p>
               </div>
               {puedeEditar && (
                 <div className="flex flex-wrap gap-3 text-xs font-semibold">
-                  <button type="button" className="text-[#0F6E2E] hover:underline" onClick={() => abrir(sede)}>
+                  <button type="button" className="text-brand hover:underline" onClick={() => abrir(sede)}>
                     Editar
                   </button>
                   {!sede.principal && (
                     <>
                       <button
                         type="button"
-                        className="text-[#2F6FB0] hover:underline"
+                        className="text-info hover:underline"
                         onClick={() =>
                           void ejecutar(() =>
                             graphqlRequest(UPDATE_SEDE_MUTATION, { id: sede.id, input: { principal: true } }, token),
@@ -131,7 +131,7 @@ export default function SedesPanel({ cliente, actividades, token, puedeEditar, o
                       </button>
                       <button
                         type="button"
-                        className="text-[#D63A2F] hover:underline"
+                        className="text-danger hover:underline"
                         onClick={() =>
                           void ejecutar(() => graphqlRequest(DELETE_SEDE_MUTATION, { id: sede.id }, token))
                         }

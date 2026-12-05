@@ -43,7 +43,7 @@ type Values = {
 type Errors = Partial<Record<keyof Values | "firma", string>>;
 
 const selectClass =
-  "w-full rounded-lg border border-[#CFE0D2] bg-white px-3 py-2.5 text-sm text-[#3A3A3A] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]";
+  "w-full rounded-lg border border-line bg-surf px-3 py-2.5 text-sm text-ink shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goldf";
 
 function validate(values: Values, isNew: boolean) {
   const errors: Errors = {};
@@ -198,18 +198,18 @@ export default function UsuarioFormModal({ usuario, onClose, onSuccess, token }:
 
   return (
     <>
-      <div className="fixed inset-0 z-40 bg-[#17251F]/50" onClick={onClose} />
+      <div className="fixed inset-0 z-40 bg-black/40" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-lg border border-[#DDE8E2] bg-white shadow-lg">
-          <div className="sticky top-0 border-b border-[#DDE8E2] bg-white px-6 py-4">
+        <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-lg border border-line bg-surf shadow-lg">
+          <div className="sticky top-0 border-b border-line bg-surf px-6 py-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#17251F]">
+              <h2 className="text-lg font-bold text-ink">
                 {isNew ? "Nuevo usuario" : "Editar usuario"}
               </h2>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#6B7F75] hover:bg-[#F1F6F3]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-mute hover:bg-surf2"
                 aria-label="Cerrar"
               >
                 ×
@@ -250,7 +250,7 @@ export default function UsuarioFormModal({ usuario, onClose, onSuccess, token }:
             )}
 
             <div className="space-y-1.5">
-              <label htmlFor="usuario-rol" className="block text-sm font-medium text-[#1B4D1E]">
+              <label htmlFor="usuario-rol" className="block text-sm font-medium text-ink">
                 Rol
               </label>
               <select
@@ -287,7 +287,7 @@ export default function UsuarioFormModal({ usuario, onClose, onSuccess, token }:
 
             {values.rol === "entrega" && (
               <div className="space-y-1.5">
-                <label htmlFor="usuario-vehiculo" className="block text-sm font-medium text-[#1B4D1E]">
+                <label htmlFor="usuario-vehiculo" className="block text-sm font-medium text-ink">
                   Vehículo por defecto
                 </label>
                 <select
@@ -304,29 +304,29 @@ export default function UsuarioFormModal({ usuario, onClose, onSuccess, token }:
                     </option>
                   ))}
                 </select>
-                <p className="text-xs text-[#83948D]">Se precarga en sus entregas; se puede cambiar en cada una.</p>
+                <p className="text-xs text-mute">Se precarga en sus entregas; se puede cambiar en cada una.</p>
               </div>
             )}
 
             <fieldset className="space-y-2">
-              <legend className="text-sm font-medium text-[#1B4D1E]">Empresas asignadas</legend>
+              <legend className="text-sm font-medium text-ink">Empresas asignadas</legend>
               {empresas === null ? (
-                <p className="text-sm text-[#6B7F75]">Cargando empresas...</p>
+                <p className="text-sm text-mute">Cargando empresas...</p>
               ) : empresas.length === 0 ? (
-                <p className="text-sm text-[#6B7F75]">No hay empresas registradas.</p>
+                <p className="text-sm text-mute">No hay empresas registradas.</p>
               ) : (
-                <div className="max-h-40 space-y-1 overflow-y-auto rounded-lg border border-[#DDE8E2] p-2">
+                <div className="max-h-40 space-y-1 overflow-y-auto rounded-lg border border-line p-2">
                   {empresas.map((empresa) => (
                     <label
                       key={empresa.id}
-                      className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm text-[#17251F] hover:bg-[#F8FBF9]"
+                      className="flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-sm text-ink hover:bg-surf2"
                     >
                       <input
                         type="checkbox"
                         checked={values.empresa_ids.includes(empresa.id)}
                         onChange={() => toggleEmpresa(empresa.id)}
                         disabled={isLoading}
-                        className="h-4 w-4 accent-[#0F6E2E]"
+                        className="h-4 w-4 accent-brand"
                       />
                       {empresa.razon_social}
                     </label>
@@ -336,20 +336,20 @@ export default function UsuarioFormModal({ usuario, onClose, onSuccess, token }:
             </fieldset>
 
             <div className="space-y-2">
-                <label htmlFor="usuario-firma" className="block text-sm font-medium text-[#1B4D1E]">
+                <label htmlFor="usuario-firma" className="block text-sm font-medium text-ink">
                   Firma (opcional)
                 </label>
-                <p className="text-xs text-[#83948D]">
+                <p className="text-xs text-mute">
                   La usan los recibos de entrega y la firmante de los certificados.
                 </p>
                 {preview && (
-                  <div className="flex items-center gap-3 rounded-lg border border-[#DDE8E2] p-2">
+                  <div className="flex items-center gap-3 rounded-lg border border-line p-2">
                     {/* eslint-disable-next-line @next/next/no-img-element -- data URL preview */}
                     <img src={preview} alt="Firma" className="h-16 max-w-[200px] object-contain" />
                     <button
                       type="button"
                       onClick={() => setFirma(null)}
-                      className="text-xs font-semibold text-[#D63A2F] hover:underline"
+                      className="text-xs font-semibold text-danger hover:underline"
                     >
                       Quitar firma
                     </button>
@@ -361,9 +361,9 @@ export default function UsuarioFormModal({ usuario, onClose, onSuccess, token }:
                   accept="image/png,image/jpeg"
                   onChange={(e) => void onFirmaFile(e.target.files?.[0])}
                   disabled={isLoading}
-                  className="block w-full text-sm text-[#6B7F75] file:mr-3 file:rounded-md file:border-0 file:bg-[#E1F5EE] file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-[#0F6E2E]"
+                  className="block w-full text-sm text-mute file:mr-3 file:rounded-md file:border-0 file:bg-soft file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-brand"
                 />
-                <p className="text-xs text-[#83948D]">PNG o JPEG, máximo 300 KB.</p>
+                <p className="text-xs text-mute">PNG o JPEG, máximo 300 KB.</p>
                 <FormError message={errors.firma} />
             </div>
 

@@ -27,10 +27,10 @@ export default function CertificadoStepper({ currentStep }: CertificadoStepperPr
               <div
                 className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                   isActive
-                    ? "bg-[#1A8A3A] text-white ring-4 ring-[#F2FAF4]"
+                    ? "bg-brand text-brand-ink ring-4 ring-soft"
                     : isCompleted
-                      ? "bg-[#DDE8E2] text-[#0F6E2E]"
-                      : "bg-[#FAFCFB] text-[#7D8E86] border border-[#DDE8E2]"
+                      ? "bg-line text-brand"
+                      : "bg-surf2 text-mute border border-line"
                 }`}
               >
                 {isCompleted ? (
@@ -51,14 +51,14 @@ export default function CertificadoStepper({ currentStep }: CertificadoStepperPr
                 )}
               </div>
               <span
-                className={`hidden text-xs font-bold uppercase tracking-widest sm:block ${
-                  isActive ? "text-[#1A8A3A]" : "text-[#7D8E86]"
+                className={`hidden text-xs font-boldst sm:block ${
+                  isActive ? "text-brand" : "text-mute"
                 }`}
               >
                 {label}
               </span>
               {index < steps.length - 1 && (
-                <div className="hidden h-px w-4 bg-[#DDE8E2] sm:block" />
+                <div className="hidden h-px w-4 bg-line sm:block" />
               )}
             </li>
           );

@@ -16,7 +16,7 @@ type Props = {
 };
 
 const selectClass =
-  "w-full rounded-lg border border-[#CFE0D2] bg-white px-3 py-2 text-sm text-[#3A3A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4A017]";
+  "w-full rounded-lg border border-line bg-surf px-3 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-goldf";
 
 // Who signs every certificado de análisis (IG-21)
 export default function FirmanteCard({ firmante, editable, token, onChange }: Props) {
@@ -56,15 +56,15 @@ export default function FirmanteCard({ firmante, editable, token, onChange }: Pr
   return (
     <div
       className={`rounded-lg border p-4 ${
-        firmante ? "border-[#DDE8E2] bg-white" : "border-red-200 bg-red-50"
+        firmante ? "border-line bg-surf" : "border-danger/30 bg-dangerbg"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7D8E86]">
+          <p className="text-xs font-bold text-mute">
             Firmante de los certificados
           </p>
-          <p className="mt-1 text-sm font-semibold text-[#17251F]">
+          <p className="mt-1 text-sm font-semibold text-ink">
             {firmante
               ? firmante.nombre
               : "Sin configurar: no se pueden generar certificados."}
@@ -74,7 +74,7 @@ export default function FirmanteCard({ firmante, editable, token, onChange }: Pr
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="text-sm font-semibold text-[#0F6E2E] hover:underline"
+            className="text-sm font-semibold text-brand hover:underline"
           >
             {firmante ? "Cambiar" : "Asignar"}
           </button>
@@ -84,9 +84,9 @@ export default function FirmanteCard({ firmante, editable, token, onChange }: Pr
       {editing && (
         <div className="mt-4 space-y-3">
           {candidatos === null ? (
-            <p className="text-sm text-[#6B7F75]">Cargando usuarios...</p>
+            <p className="text-sm text-mute">Cargando usuarios...</p>
           ) : candidatos.length === 0 ? (
-            <p className="text-sm text-[#6B7F75]">
+            <p className="text-sm text-mute">
               Ningún usuario tiene imagen de firma. Súbela en Usuarios.
             </p>
           ) : (

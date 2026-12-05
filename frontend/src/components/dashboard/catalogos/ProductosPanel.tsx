@@ -85,19 +85,19 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#17251F]">Productos</h2>
+          <h2 className="text-lg font-bold text-ink">Productos</h2>
           {editable && (
             <Button className="w-auto px-6" onClick={() => setProducto({ nombre: "", descripcion: "", empaqueIds: [] })}>
               + Producto
             </Button>
           )}
         </div>
-        <ul className="divide-y divide-[#EEF3F0] rounded-lg border border-[#DDE8E2] bg-white">
+        <ul className="divide-y divide-line rounded-lg border border-line bg-surf">
           {productos.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <div>
-                <p className="font-semibold text-[#17251F]">{p.nombre}</p>
-                <p className="text-xs text-[#6B7F75]">
+                <p className="font-semibold text-ink">{p.nombre}</p>
+                <p className="text-xs text-mute">
                   Empaques: {p.empaques.map((e) => e.nombre).join(", ") || "ninguno"}
                 </p>
               </div>
@@ -105,7 +105,7 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
                 <span className="flex gap-3 text-xs font-semibold">
                   <button
                     type="button"
-                    className="text-[#0F6E2E] hover:underline"
+                    className="text-brand hover:underline"
                     onClick={() =>
                       setProducto({
                         id: p.id,
@@ -119,7 +119,7 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
                   </button>
                   <button
                     type="button"
-                    className="text-[#D63A2F] hover:underline"
+                    className="text-danger hover:underline"
                     onClick={() => void ejecutar(() => graphqlRequest(DELETE_PRODUCTO_MUTATION, { id: p.id }, token))}
                   >
                     Eliminar
@@ -133,7 +133,7 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#17251F]">Tipos de empaque</h2>
+          <h2 className="text-lg font-bold text-ink">Tipos de empaque</h2>
           {editable && (
             <Button
               className="w-auto px-6"
@@ -143,25 +143,25 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
             </Button>
           )}
         </div>
-        <ul className="divide-y divide-[#EEF3F0] rounded-lg border border-[#DDE8E2] bg-white">
+        <ul className="divide-y divide-line rounded-lg border border-line bg-surf">
           {empaques.map((e) => (
             <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <div>
-                <p className="font-semibold text-[#17251F]">
+                <p className="font-semibold text-ink">
                   {e.nombre}
                   {e.retornable && (
-                    <span className="ml-2 rounded-full bg-[#E1F5EE] px-2 py-0.5 text-[11px] font-semibold text-[#0F6E56]">
+                    <span className="ml-2 rounded-full bg-soft px-2 py-0.5 text-[11px] font-semibold text-ok">
                       Retornable
                     </span>
                   )}
                 </p>
-                <p className="text-xs text-[#6B7F75]">Capacidad: {capacidadLabel(e)}</p>
+                <p className="text-xs text-mute">Capacidad: {capacidadLabel(e)}</p>
               </div>
               {editable && (
                 <span className="flex gap-3 text-xs font-semibold">
                   <button
                     type="button"
-                    className="text-[#0F6E2E] hover:underline"
+                    className="text-brand hover:underline"
                     onClick={() =>
                       setEmpaque({
                         id: e.id,
@@ -176,7 +176,7 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
                   </button>
                   <button
                     type="button"
-                    className="text-[#D63A2F] hover:underline"
+                    className="text-danger hover:underline"
                     onClick={() => void ejecutar(() => graphqlRequest(DELETE_EMPAQUE_MUTATION, { id: e.id }, token))}
                   >
                     Eliminar
@@ -186,7 +186,7 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
             </li>
           ))}
         </ul>
-        <p className="text-xs text-[#83948D]">
+        <p className="text-xs text-mute">
           Los empaques retornables son los que cuentan en el inventario de envases por cliente.
         </p>
       </section>
@@ -209,7 +209,7 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
             <fieldset className="space-y-2">
               <legend className={labelClass}>Se entrega en</legend>
               {empaques.map((e) => (
-                <label key={e.id} className="flex items-center gap-2 text-sm text-[#17251F]">
+                <label key={e.id} className="flex items-center gap-2 text-sm text-ink">
                   <input
                     type="checkbox"
                     className={checkboxClass}
@@ -271,7 +271,7 @@ export default function ProductosPanel({ productos, empaques, editable, token, o
                 onChange={(e) => setEmpaque({ ...empaque, unidad: e.target.value })}
               />
             </div>
-            <label className="flex items-center gap-2 text-sm text-[#17251F]">
+            <label className="flex items-center gap-2 text-sm text-ink">
               <input
                 type="checkbox"
                 className={checkboxClass}

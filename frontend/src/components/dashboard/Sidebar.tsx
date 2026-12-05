@@ -97,21 +97,14 @@ const navGroups: NavGroup[] = [
 ];
 
 type SidebarProps = {
-  collapsed?: boolean;
   mobile?: boolean;
   onClose?: () => void;
   user?: SessionUser;
 };
 
-export default function Sidebar({
-  collapsed = false,
-  mobile = false,
-  onClose,
-  user,
-}: SidebarProps) {
+export default function Sidebar({ mobile = false, onClose, user }: SidebarProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const isCollapsed = collapsed && !mobile;
   const userName = user?.nombre || user?.email || "Mi cuenta";
 
   const logout = () => {
@@ -120,92 +113,48 @@ export default function Sidebar({
   };
 
   return (
-    <aside
-      className={[
-        "flex h-full flex-col border-r border-[#DDE8E2] bg-[#F8FBF9] transition-[width] duration-300",
-        mobile ? "w-72" : isCollapsed ? "w-20" : "w-72",
-      ].join(" ")}
-    >
-      {/* Logo */}
-      <div className="flex h-16 items-center gap-3 border-b border-[#DDE8E2] px-4 flex-shrink-0">
-        <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#E1F5EE]">
-          <Image src="/logo.jpg" alt="Invergrasas" width={24} height={24} className="rounded" />
+    <aside className="flex h-full w-[264px] flex-col border-r border-line bg-surf">
+      <div className="flex flex-shrink-0 items-center gap-3 border-b border-line px-5 py-4">
+        <Image src="/logo.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-[10px] bg-white object-cover" />
+        <div className="min-w-0 flex-1">
+          <p className="num text-[17px] font-extrabold leading-tight">Invergrasas</p>
+          <p className="text-xs text-mute">Operaciones</p>
         </div>
-        {!isCollapsed && (
-          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#83948D]">
-            Operaciones
-          </p>
-        )}
-      </div>
-
-      {/* Mobile close */}
-      {mobile && (
-        <div className="px-4 pt-4">
+        {mobile && (
           <button
             type="button"
-            aria-label="Cerrar menú lateral"
+            aria-label="Cerrar menú"
             onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#D5E1DB] text-[#244136] hover:bg-[#EAF3EE] transition-colors"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-mute hover:bg-surf2"
           >
             <X size={16} />
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
-      {/* Nav */}
-      <nav
-        className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-5"
-        aria-label="Navegación dashboard"
-      >
+      <nav className="flex-1 overflow-y-auto px-3 py-3" aria-label="Navegación del panel">
         {navGroups.map((group) => {
-          const items = group.items.filter(
-            (item) => !item.visible || item.visible(user?.rol),
-          );
+          const items = group.items.filter((item) => !item.visible || item.visible(user?.rol));
           if (items.length === 0) return null;
-
           return (
-            <div key={group.title} className="flex flex-col gap-1">
-              {!isCollapsed && (
-                <p className="px-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#7C8F86]">
-                  {group.title}
-                </p>
-              )}
+            <div key={group.title} className="flex flex-col gap-0.5">
+              <p className="mx-2.5 mb-1.5 mt-3 text-xs font-semibold text-mute">{group.title}</p>
               {items.map((item) => {
                 const isActive =
-                  pathname === item.href ||
-                  (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
+                  pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
                 const Icon = item.icon;
-
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={onClose}
-                    title={isCollapsed ? item.label : undefined}
-                    className={[
-                      "flex h-10 items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors",
-                      "text-[#345247] hover:bg-[#EAF3EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F6E2E]",
-                      isActive ? "bg-[#DDECE4] text-[#0F6E2E] font-medium" : "font-normal",
-                      isCollapsed ? "justify-center px-0" : "",
-                    ].join(" ")}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition-colors ${
+                      isActive ? "bg-soft font-semibold text-ink" : "font-medium text-mute hover:bg-surf2 hover:text-ink"
+                    }`}
                   >
-                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center">
-                      <Icon
-                        size={18}
-                        strokeWidth={1.75}
-                        className={isActive ? "text-[#0F6E2E]" : "text-[#7C8F86]"}
-                      />
-                    </span>
-                    {!isCollapsed && (
-                      <>
-                        <span className="flex-1 truncate">{item.label}</span>
-                        {item.badge && (
-                          <span className="rounded-full bg-[#E1F5EE] px-2 py-0.5 text-[10px] font-medium text-[#0F6E56]">
-                            {item.badge}
-                          </span>
-                        )}
-                      </>
-                    )}
+                    <Icon size={20} strokeWidth={2} className={isActive ? "text-brand" : undefined} />
+                    <span className="truncate">{item.label}</span>
                   </Link>
                 );
               })}
@@ -214,46 +163,23 @@ export default function Sidebar({
         })}
       </nav>
 
-      {/* User footer */}
-      <div className="border-t border-[#DDE8E2] p-3 flex-shrink-0">
-        <div
-          className={[
-            "flex items-center gap-2.5 rounded-lg bg-white p-2.5 ring-1 ring-[#E4ECE7]",
-            isCollapsed ? "justify-center" : "",
-          ].join(" ")}
-        >
-          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#2F80ED] text-[11px] font-bold text-white">
-            {getUserInitials(user)}
-          </div>
-          {!isCollapsed && (
-            <>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-medium text-[#17251F]">{userName}</p>
-                <p className="text-[11px] text-[#6B7F75]">{rolLabel(user?.rol)}</p>
-              </div>
-              <button
-                type="button"
-                onClick={logout}
-                aria-label="Cerrar sesión"
-                title="Cerrar sesión"
-                className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md border border-[#F2C8BE] text-[#D63A2F] transition-colors hover:bg-[#FFF1EE]"
-              >
-                <LogOut size={15} strokeWidth={1.75} />
-              </button>
-            </>
-          )}
+      <div className="m-3 flex flex-shrink-0 items-center gap-3 rounded-[14px] border border-line p-3">
+        <span className="grid h-[38px] w-[38px] flex-shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-brand-ink">
+          {getUserInitials(user)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold">{userName}</p>
+          <p className="truncate text-xs text-mute">{rolLabel(user?.rol)}</p>
         </div>
-        {isCollapsed && (
-          <button
-            type="button"
-            onClick={logout}
-            aria-label="Cerrar sesión"
-            title="Cerrar sesión"
-            className="mt-2 flex h-9 w-full items-center justify-center rounded-lg border border-[#F2C8BE] text-[#D63A2F] transition-colors hover:bg-[#FFF1EE]"
-          >
-            <LogOut size={15} strokeWidth={1.75} />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={logout}
+          aria-label="Cerrar sesión"
+          title="Cerrar sesión"
+          className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl border border-line text-mute hover:bg-dangerbg hover:text-danger"
+        >
+          <LogOut size={18} />
+        </button>
       </div>
     </aside>
   );

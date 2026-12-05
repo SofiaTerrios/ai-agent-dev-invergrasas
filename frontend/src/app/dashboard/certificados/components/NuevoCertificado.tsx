@@ -214,8 +214,8 @@ export default function NuevoCertificado() {
           <>
             <StepResumen formData={formData} />
             {firmante && (
-              <p className="mt-4 text-center text-sm text-[#6B7F75]">
-                Firma: <strong className="text-[#17251F]">{firmante.nombre}</strong>
+              <p className="mt-4 text-center text-sm text-mute">
+                Firma: <strong className="text-ink">{firmante.nombre}</strong>
               </p>
             )}
           </>
@@ -228,36 +228,36 @@ export default function NuevoCertificado() {
   return (
       <div className="mx-auto max-w-4xl space-y-8">
         {/* Header */}
-        <div className="border-b border-[#DDE8E2] pb-6">
+        <div className="border-b border-line pb-6">
           <Link
             href="/dashboard/certificados"
-            className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86] hover:text-[#0F6E2E]"
+            className="text-sm font-medium text-mute hover:text-brand"
           >
             ← Certificados
           </Link>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F] md:text-4xl">
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-ink md:text-4xl">
             {reemplazaId ? "Corregir" : "Generar"}{" "}
-            <span className="text-[#0F6E2E]">Certificado</span>
+            <span className="text-brand">Certificado</span>
           </h1>
         </div>
 
         {reemplazado && !successData && (
-          <div className="rounded-lg border border-[#F2C8BE] bg-[#FFF8F1] p-4 text-sm text-[#8A4B0F]">
+          <div className="rounded-lg border border-danger/40 bg-dangerbg p-4 text-sm text-warn">
             Corrige los datos del certificado anulado del lote <strong>{reemplazado.lote}</strong>{" "}
             ({reemplazado.empresa_cliente}). El nuevo certificado quedará enlazado al anulado.
           </div>
         )}
 
         {firmante === null && !successData && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+          <div className="rounded-lg border border-danger/30 bg-dangerbg p-4 text-sm font-medium text-danger">
             No hay firmante de certificados configurada. Pide al Super Administrador que la asigne
             en Certificados antes de generar.
           </div>
         )}
 
         {successData ? (
-          <div className="rounded-2xl border border-[#DDE8E2] bg-white p-8 text-center shadow-sm md:p-12">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#F2FAF4] text-[#1A8A3A]">
+          <div className="rounded-2xl border border-line bg-surf p-8 text-center shadow-sm md:p-12">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-surf2 text-brand">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -271,17 +271,17 @@ export default function NuevoCertificado() {
                 />
               </svg>
             </div>
-            <h2 className="mt-6 text-2xl font-black text-[#17251F]">
+            <h2 className="mt-6 text-2xl font-black text-ink">
               Certificado generado con éxito
             </h2>
-            <p className="mt-2 text-[#6B7F75]">
+            <p className="mt-2 text-mute">
               El documento ha sido creado correctamente y está listo para descargar.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1A8A3A] px-6 py-3 font-bold text-white transition hover:bg-[#0F6E2E] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-bold text-brand-ink transition hover:brightness-110 sm:w-auto"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -299,24 +299,24 @@ export default function NuevoCertificado() {
               </Button>
             </div>
             {apiError && (
-              <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+              <div className="mt-6 rounded-lg border border-danger/30 bg-dangerbg p-4 text-sm font-medium text-danger">
                 {apiError}
               </div>
             )}
           </div>
         ) : (
-          <div className="rounded-2xl border border-[#DDE8E2] bg-white p-6 shadow-sm md:p-8">
+          <div className="rounded-2xl border border-line bg-surf p-6 shadow-sm md:p-8">
             <CertificadoStepper currentStep={step} />
 
             <div className="mt-8 min-h-[300px]">{renderStep()}</div>
 
             {apiError && (
-              <div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+              <div className="mt-6 rounded-lg border border-danger/30 bg-dangerbg p-4 text-sm font-medium text-danger">
                 {apiError}
               </div>
             )}
 
-            <div className="mt-10 flex items-center justify-between border-t border-[#EEF3F0] pt-8">
+            <div className="mt-10 flex items-center justify-between border-t border-line pt-8">
               <Button
                 variant="secondary"
                 onClick={prevStep}

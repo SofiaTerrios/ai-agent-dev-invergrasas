@@ -10,7 +10,7 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
 export default function Input({ id, label, error, className, ...props }: InputProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[#1B4D1E]">
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
         {label}
       </label>
       <input
@@ -18,7 +18,7 @@ export default function Input({ id, label, error, className, ...props }: InputPr
         {...props}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`w-full rounded-lg border border-[#CFE0D2] bg-white px-3 py-2.5 text-[#3A3A3A] shadow-sm transition placeholder:text-[#7A7A7A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017] ${error ? "border-red-500" : ""} ${className ?? ""}`}
+        className={`w-full rounded-lg border border-line bg-surf px-3 py-2.5 text-ink shadow-sm transition placeholder:text-mute focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goldf ${error ? "border-danger" : ""} ${className ?? ""}`}
       />
       <FormError id={`${id}-error`} message={error} />
     </div>

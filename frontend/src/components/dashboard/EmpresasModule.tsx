@@ -101,8 +101,8 @@ export default function EmpresasModule() {
     return (
       <div className="flex items-center justify-center py-12">
         <div className="inline-flex items-center gap-3">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#0F6E2E] border-t-transparent" />
-          <span className="text-sm font-medium text-[#6B7F75]">Verificando acceso...</span>
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+          <span className="text-sm font-medium text-mute">Verificando acceso...</span>
         </div>
       </div>
     );
@@ -110,8 +110,8 @@ export default function EmpresasModule() {
 
   if (!isAdmin) {
     return (
-      <div className="rounded-lg border border-[#F2C8BE] bg-[#FFF1EE] p-8">
-        <p className="text-sm font-semibold text-[#C86010]">
+      <div className="rounded-lg border border-danger/40 bg-dangerbg p-8">
+        <p className="text-sm font-semibold text-warn">
           No tienes permisos para acceder a este módulo. Solo administradores pueden gestionar empresas.
         </p>
       </div>
@@ -143,18 +143,18 @@ export default function EmpresasModule() {
     <div className="space-y-6">
       {/* Error Message */}
       {error && (
-        <div className="rounded-lg border border-[#F2C8BE] bg-[#FFF1EE] p-4">
-          <p className="text-sm font-semibold text-[#C86010]">{error}</p>
+        <div className="rounded-lg border border-danger/40 bg-dangerbg p-4">
+          <p className="text-sm font-semibold text-warn">{error}</p>
         </div>
       )}
 
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#DDE8E2] pb-6 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.32em] text-[#7D8E86]">
+          <p className="text-sm font-medium text-mute">
             Administración
           </p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#17251F] md:text-4xl">
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-ink md:text-4xl">
             Empresas
           </h1>
         </div>
@@ -168,27 +168,27 @@ export default function EmpresasModule() {
       {/* Stats */}
       {!error && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <article className="rounded-lg border border-[#DDE8E2] bg-white p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7D8E86]">
+          <article className="rounded-lg border border-line bg-surf p-4 shadow-sm">
+            <p className="text-xs font-bold text-mute">
               Total de Empresas
             </p>
-            <p className="mt-3 text-3xl font-black text-[#17251F]">{totalCount}</p>
+            <p className="mt-3 text-3xl font-black text-ink">{totalCount}</p>
           </article>
 
-          <article className="rounded-lg border border-[#DDE8E2] bg-white p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7D8E86]">
+          <article className="rounded-lg border border-line bg-surf p-4 shadow-sm">
+            <p className="text-xs font-bold text-mute">
               Activas
             </p>
-            <p className="mt-3 text-3xl font-black text-[#0F6E2E]">
+            <p className="mt-3 text-3xl font-black text-brand">
               {totalCount}
             </p>
           </article>
 
-          <article className="rounded-lg border border-[#DDE8E2] bg-white p-4 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7D8E86]">
+          <article className="rounded-lg border border-line bg-surf p-4 shadow-sm">
+            <p className="text-xs font-bold text-mute">
               Última actualización
             </p>
-            <p className="mt-3 text-sm font-semibold text-[#17251F]">
+            <p className="mt-3 text-sm font-semibold text-ink">
               Hoy
             </p>
           </article>
@@ -197,10 +197,10 @@ export default function EmpresasModule() {
 
       {/* Error State with Retry */}
       {error && (
-        <div className="rounded-lg border border-[#DDE8E2] bg-white p-8">
+        <div className="rounded-lg border border-line bg-surf p-8">
           <div className="flex flex-col items-center justify-center text-center gap-4">
-            <p className="text-lg font-bold text-[#17251F]">Oops, algo salió mal</p>
-            <p className="text-sm text-[#6B7F75]">{error}</p>
+            <p className="text-lg font-bold text-ink">Oops, algo salió mal</p>
+            <p className="text-sm text-mute">{error}</p>
             <Button 
               onClick={() => loadEmpresas()}
               className="mt-2"
