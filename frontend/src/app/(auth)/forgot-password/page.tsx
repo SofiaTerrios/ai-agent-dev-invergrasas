@@ -23,13 +23,10 @@ export default function ForgotPasswordPage() {
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <div>
-        <h1
-          className="text-3xl text-[#0F6E2E]"
-          style={{ fontFamily: "var(--font-playfair)" }}
-        >
+        <h1 className="text-3xl font-extrabold">
           Recuperar contraseña
         </h1>
-        <p className="mt-1 text-sm text-[#4E4E4E]">
+        <p className="mt-1 text-sm text-mute">
           Te avisaremos cuando esta funcionalidad este activa.
         </p>
       </div>
@@ -39,7 +36,7 @@ export default function ForgotPasswordPage() {
         name="forgot-email"
         type="email"
         autoComplete="email"
-        label="Correo electronico"
+        label="Correo electrónico"
         placeholder="usuario@empresa.com"
         value={email}
         onChange={(event) => {
@@ -49,7 +46,7 @@ export default function ForgotPasswordPage() {
       />
 
       {message ? (
-        <p role="status" aria-live="polite" className="text-sm text-[#1B4D1E]">
+        <p role="status" aria-live="polite" className="text-sm text-ink">
           {message}
         </p>
       ) : null}
@@ -61,9 +58,9 @@ export default function ForgotPasswordPage() {
       <p className="text-sm">
         <Link
           href="/login"
-          className="font-medium text-[#0F6E2E] hover:text-[#1A8A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
+          className="font-medium text-gold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goldf"
         >
-          Volver a iniciar sesion
+          Volver a iniciar sesión
         </Link>
       </p>
     </form>

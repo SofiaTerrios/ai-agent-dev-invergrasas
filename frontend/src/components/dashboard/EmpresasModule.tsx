@@ -159,7 +159,7 @@ export default function EmpresasModule() {
           </h1>
         </div>
         {puedeCrear && (
-          <Button onClick={() => setIsCreateModalOpen(true)}>
+          <Button className="w-auto px-6" onClick={() => setIsCreateModalOpen(true)}>
             + Nueva Empresa
           </Button>
         )}
@@ -203,7 +203,7 @@ export default function EmpresasModule() {
             <p className="text-sm text-mute">{error}</p>
             <Button 
               onClick={() => loadEmpresas()}
-              className="mt-2"
+              className="mt-2 w-auto px-6"
             >
               Reintentar
             </Button>

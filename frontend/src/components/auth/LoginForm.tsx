@@ -35,7 +35,7 @@ function validate(values: LoginValues) {
   if (!values.email.trim()) {
     errors.email = "El email es obligatorio.";
   } else if (!/^\S+@\S+\.\S+$/.test(values.email)) {
-    errors.email = "Ingresa un email valido.";
+    errors.email = "Ingresa un email válido.";
   }
 
   if (!values.password.trim()) {
@@ -93,13 +93,10 @@ export default function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5 " noValidate>
       <div>
-        <h1
-          className="text-3xl text-[#0F6E2E]"
-          style={{ fontFamily: "var(--font-playfair)" }}
-        >
-          Iniciar sesion
+        <h1 className="text-3xl font-extrabold">
+          Iniciar sesión
         </h1>
-        <p className="mt-1 text-sm text-[#4E4E4E]">
+        <p className="mt-1 text-sm text-mute">
           Ingresa tus datos para acceder al portal.
         </p>
       </div>
@@ -111,7 +108,7 @@ export default function LoginForm() {
         name="email"
         type="email"
         autoComplete="email"
-        label="Correo electronico"
+        label="Correo electrónico"
         placeholder="usuario@empresa.com"
         value={values.email}
         onChange={(event) => onChange("email", event.target.value)}
@@ -137,13 +134,13 @@ export default function LoginForm() {
       <div className="flex items-center justify-between text-sm">
         <Link
           href="/forgot-password"
-          className="text-[#0F6E2E] hover:text-[#1A8A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
+          className="text-gold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goldf"
         >
-          Olvide mi contraseña
+          Olvidé mi contraseña
         </Link>
         <Link
           href="/register"
-          className="text-[#0F6E2E] hover:text-[#1A8A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
+          className="text-gold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goldf"
         >
           Crear cuenta
         </Link>

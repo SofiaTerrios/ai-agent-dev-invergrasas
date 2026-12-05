@@ -77,13 +77,10 @@ export default function ChangePasswordForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <div>
-        <h1
-          className="text-3xl text-[#0F6E2E]"
-          style={{ fontFamily: "var(--font-playfair)" }}
-        >
+        <h1 className="text-3xl font-extrabold">
           Cambiar contraseña
         </h1>
-        <p className="mt-1 text-sm text-[#4E4E4E]">
+        <p className="mt-1 text-sm text-mute">
           {obligatorio
             ? "Por seguridad, define una contraseña propia antes de continuar."
             : "Define una nueva contraseña para tu cuenta."}

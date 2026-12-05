@@ -2,13 +2,10 @@
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Archivo, Instrument_Sans } from "next/font/google";
 import Header from "@/components/dashboard/Header";
 import Sidebar from "@/components/dashboard/Sidebar";
 import { getSession, type SessionUser } from "@/lib/session";
-
-const archivo = Archivo({ subsets: ["latin"], weight: "variable", axes: ["wdth"], variable: "--font-archivo" });
-const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
+import { archivo, instrument } from "@/lib/fonts";
 
 const MODE_KEY = "ig-mode";
 type Mode = "light" | "dark";

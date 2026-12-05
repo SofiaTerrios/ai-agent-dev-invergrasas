@@ -49,7 +49,7 @@ function validate(values: RegisterValues) {
   if (!values.email.trim()) {
     errors.email = "El email es obligatorio.";
   } else if (!/^\S+@\S+\.\S+$/.test(values.email)) {
-    errors.email = "Ingresa un email valido.";
+    errors.email = "Ingresa un email válido.";
   }
 
   if (!values.password.trim()) {
@@ -133,13 +133,10 @@ export default function RegisterForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <div>
-        <h1
-          className="text-3xl text-[#0F6E2E]"
-          style={{ fontFamily: "var(--font-playfair)" }}
-        >
+        <h1 className="text-3xl font-extrabold">
           Crear cuenta
         </h1>
-        <p className="mt-1 text-sm text-[#4E4E4E]">
+        <p className="mt-1 text-sm text-mute">
           Registra tu usuario para gestionar pedidos y clientes.
         </p>
       </div>
@@ -163,7 +160,7 @@ export default function RegisterForm() {
         name="email"
         type="email"
         autoComplete="email"
-        label="Correo electronico"
+        label="Correo electrónico"
         placeholder="usuario@empresa.com"
         value={values.email}
         onChange={(event) => onChange("email", event.target.value)}
@@ -202,9 +199,9 @@ export default function RegisterForm() {
         ¿Ya tienes cuenta?{" "}
         <Link
           href="/login"
-          className="font-medium text-[#0F6E2E] hover:text-[#1A8A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A017]"
+          className="font-medium text-gold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goldf"
         >
-          Inicia sesion
+          Inicia sesión
         </Link>
       </p>
     </form>

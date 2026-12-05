@@ -180,7 +180,7 @@ export default function UsuariosModule() {
           </h1>
         </div>
         <div className="md:w-48">
-          <Button onClick={() => setDialog({ tipo: "form" })}>+ Nuevo usuario</Button>
+          <Button className="w-auto px-6" onClick={() => setDialog({ tipo: "form" })}>+ Nuevo usuario</Button>
         </div>
       </div>
 

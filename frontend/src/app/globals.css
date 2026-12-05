@@ -74,3 +74,16 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .igd *, .igd *::before, .igd *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Gota de aceite de las pantallas de acceso ---------- */
+.ig-blob {
+  background: radial-gradient(circle at 34% 28%, #fff2c4 0, #ffd25e 12%, #f2862f 42%, #b4401a 70%, #5a1505 100%);
+  box-shadow: inset -24px -30px 60px rgba(60, 12, 0, .55), 0 40px 90px rgba(228, 83, 42, .28);
+  border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+  animation: ig-blob 11s ease-in-out infinite alternate;
+}
+@keyframes ig-blob {
+  33% { border-radius: 42% 58% 38% 62% / 60% 42% 58% 40%; transform: translateY(-14px) rotate(18deg); }
+  66% { border-radius: 62% 38% 52% 48% / 38% 58% 42% 62%; transform: translateY(8px) rotate(-10deg); }
+  100% { border-radius: 46% 54% 62% 38% / 54% 40% 60% 46%; transform: translateY(-6px) rotate(8deg); }
+}
