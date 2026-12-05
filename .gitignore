@@ -14,3 +14,6 @@ coverage/
 
 # Generated certificado PDFs (may contain client data)
 backend/static/certificados/
+
+# Generated movimiento PDFs (may contain client data)
+backend/static/movimientos/

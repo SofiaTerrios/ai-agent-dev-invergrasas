@@ -3,6 +3,7 @@
 import { useEffect, useState, type ElementType } from "react";
 import Link from "next/link";
 import { AlertTriangle, Boxes, FileBadge, Plus, Truck, Users } from "lucide-react";
+import GraficasOperacion, { MESES_MAX, inicioDeMes } from "@/components/dashboard/GraficasOperacion";
 import MovimientosRecientes from "@/components/dashboard/entregas/MovimientosRecientes";
 import FormError from "@/components/ui/FormError";
 import { fetchAllNodes, graphqlRequest } from "@/lib/graphql";
@@ -93,9 +94,9 @@ export default function DashboardHome() {
     const guardar = (cambios: Partial<Datos>) => setDatos((prev) => ({ ...prev, ...cambios }));
 
     if (verMovimientos) {
-      // Desde el inicio de la gráfica o del mes, lo que venga primero
-      const inicioMes = dia(`${isoDeDia(hoy).slice(0, 7)}-01`);
-      fetchAllNodes<Movimiento>(GET_MOVIMIENTOS_QUERY, "movimientos", { fechaDesde: isoDeDia(Math.min(inicio, inicioMes)) }, token)
+      // Desde el inicio de la gráfica semanal o del periodo más largo de tendencias, lo que venga primero
+      const inicioTendencias = dia(inicioDeMes(isoDeDia(hoy), MESES_MAX - 1));
+      fetchAllNodes<Movimiento>(GET_MOVIMIENTOS_QUERY, "movimientos", { fechaDesde: isoDeDia(Math.min(inicio, inicioTendencias)) }, token)
         .then((movimientos) => guardar({ movimientos: movimientos.filter((m) => !m.anulado) }))
         .catch(fallo);
     }
@@ -225,6 +226,8 @@ export default function DashboardHome() {
           </article>
         </section>
       )}
+
+      {verMovimientos && <GraficasOperacion movimientos={movimientos} hoy={isoDeDia(hoy)} />}
 
       <section className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div className="min-w-0">

@@ -76,6 +76,11 @@ export const PERMISOS = {
   informes: {
     exportar: [Role.admin, Role.comercial],
   },
+  // Solicitudes que llegan desde la página pública
+  cotizaciones: {
+    leer: [Role.admin, Role.comercial],
+    gestionar: [Role.admin, Role.comercial],
+  },
   certificados: {
     leer: [Role.admin, Role.calidad, Role.comercial],
     escribir: [Role.admin, Role.calidad],

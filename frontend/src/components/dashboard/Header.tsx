@@ -7,6 +7,7 @@ const TITULOS: Record<string, string> = {
   entregas: "Entregas",
   inventario: "Inventario",
   certificados: "Certificados",
+  cotizaciones: "Cotizaciones",
   empresas: "Empresas",
   clientes: "Clientes",
   catalogos: "Catálogos",

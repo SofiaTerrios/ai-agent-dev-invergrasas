@@ -7,6 +7,7 @@ import { Archivo, Instrument_Sans } from "next/font/google";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as THREE from "three";
+import CotizacionModal from "./CotizacionModal";
 import "./aceites.css";
 
 const archivo = Archivo({
@@ -44,8 +45,8 @@ const STATES: Record<string, Scene3D> = {
   olein: { a: [1.0, 0.82, 0.32], b: [0.6, 0.3, 0.0], noise: 0.3, freq: 2.2, cube: 0, gloss: 1, x: 0.5, y: 0, s: 1.0 },
   olein2: { a: [1.0, 0.84, 0.36], b: [0.62, 0.32, 0.0], noise: 0.4, freq: 2.8, cube: 0, gloss: 1, x: 0, y: 0, s: 0.7 },
   solid: { a: [1.0, 0.96, 0.86], b: [0.72, 0.62, 0.44], noise: 0.025, freq: 1.0, cube: 0.85, gloss: 0.35, x: -0.5, y: 0, s: 0.95 },
-  pack: { a: [1.0, 0.8, 0.32], b: [0.58, 0.3, 0.0], noise: 0.18, freq: 1.6, cube: 0, gloss: 0.9, x: 0.75, y: 0.55, s: 0.35 },
-  final: { a: [1.0, 0.78, 0.28], b: [0.55, 0.26, 0.0], noise: 0.26, freq: 2.0, cube: 0, gloss: 1, x: 0, y: 0.05, s: 0.85 },
+  pack: { a: [1.0, 0.8, 0.32], b: [0.58, 0.3, 0.0], noise: 0.18, freq: 1.6, cube: 0, gloss: 0.9, x: 0.82, y: 0.64, s: 0.26 },
+  final: { a: [1.0, 0.78, 0.28], b: [0.55, 0.26, 0.0], noise: 0.26, freq: 2.0, cube: 0, gloss: 1, x: 0.78, y: 0.12, s: 0.4 },
 };
 const KEYS = ["noise", "freq", "cube", "gloss", "x", "y", "s"] as const;
 
@@ -345,6 +346,8 @@ export default function AceitesLanding() {
           scrollTrigger: {
             trigger: q("#proceso"),
             pin: true,
+            // se calcula antes que los demás: así las secciones de abajo cuentan el espacio del anclaje
+            refreshPriority: 1,
             scrub: 1,
             start: "top top",
             end: () => "+=" + (dist() + innerHeight * 0.6),
@@ -427,7 +430,7 @@ export default function AceitesLanding() {
 
       <header className="nav" id="nav">
         <a className="logo" href="#top" aria-label="Invergrasas, inicio">
-          <Image src="/logo-invergrasas.png" alt="Invergrasas" width={429} height={329} priority />
+          <Image src="/logo-principal.png" alt="Invergrasas" width={427} height={327} priority />
         </a>
         <nav aria-label="Principal">
           <a href="#proceso">Proceso</a>
@@ -437,7 +440,7 @@ export default function AceitesLanding() {
         </nav>
         <div className="nav-actions">
           <Link className="btn ghost" href="/login">Ingresar</Link>
-          <a className="btn cotizar" href="#contacto">Cotizar</a>
+          <a className="btn cotizar" href="#contacto" data-cotizar>Cotizar</a>
         </div>
       </header>
 
@@ -453,7 +456,7 @@ export default function AceitesLanding() {
                 <b>Invergrasas S.A.S.</b> lleva aceite de palma refinado, blanqueado y desodorizado desde el fruto hasta tu cocina o tu planta, empacado en canecas listas para trabajar.
               </p>
               <div className="hero-cta">
-                <a className="btn" href="#contacto">Cotizar</a>
+                <a className="btn" href="#contacto" data-cotizar>Cotizar</a>
                 <Link className="btn ghost" href="/login">Ingresar</Link>
               </div>
             </div>
@@ -541,12 +544,12 @@ export default function AceitesLanding() {
               <path d="M40 92q0-22 22-22h236q22 0 22 22v300q0 26-26 26H66q-26 0-26-26z" fill="url(#hdpe)" opacity=".55" />
               <g clipPath="url(#body)">
                 <rect id="liq" x="30" y="420" width="300" height="360" fill="url(#oil)" />
-                <path id="wave" d="M30 420q37-12 75 0t75 0 75 0 75 0v20H30z" fill="#ffe08a" />
+                <path id="wave" d="M30 420q37-12 75 0t75 0 75 0 75 0 75 0 75 0v20H30z" fill="#ffe08a" />
               </g>
               <path d="M40 92q0-22 22-22h236q22 0 22 22v300q0 26-26 26H66q-26 0-26-26z" fill="none" stroke="#fffaf0" strokeWidth="3" opacity=".8" />
-              <rect x="76" y="196" width="208" height="118" rx="14" fill="#0c2117" />
-              <text x="180" y="244" textAnchor="middle" fill="#f6efdc" fontFamily="Archivo" fontWeight="800" fontSize="26" style={{ fontVariationSettings: "'wdth' 125" }}>INVERGRASAS</text>
-              <text x="180" y="284" textAnchor="middle" fill="#f2b632" fontFamily="Archivo" fontWeight="700" fontSize="30">20 L</text>
+              <rect x="76" y="182" width="208" height="154" rx="14" fill="#0c2117" />
+              <image href="/logo-caneca.png" x="117" y="190" width="126" height="97" />
+              <text x="180" y="320" textAnchor="middle" fill="#f2b632" fontFamily="Archivo" fontWeight="700" fontSize="30">20 L</text>
               <path d="M70 100v270" stroke="#fff" strokeWidth="10" strokeLinecap="round" opacity=".35" />
             </svg>
           </div>
@@ -570,7 +573,7 @@ export default function AceitesLanding() {
           <h2 className="split rv">Hablemos de tu pedido</h2>
           <p>Cuéntanos qué producto necesitas y cuántas canecas al mes, y te enviamos una cotización.</p>
           <div className="cta-btns">
-            <a className="btn" href="mailto:comercial@invergrasas.com">
+            <a className="btn" href="mailto:comercial@invergrasas.com" data-cotizar>
               Pedir cotización
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
@@ -587,6 +590,7 @@ export default function AceitesLanding() {
         <span>© {new Date().getFullYear()} Invergrasas S.A.S.</span>
         <span>Oleína y aceite de palma RBD · Colombia</span>
       </footer>
+      <CotizacionModal />
     </div>
   );
 }

@@ -16,6 +16,7 @@ import {
   Package,
   LogOut,
   X,
+  MessageSquareText,
 } from "lucide-react";
 
 type NavItem = {
@@ -59,6 +60,17 @@ const navGroups: NavGroup[] = [
         label: "Certificados",
         icon: FileBadge,
         visible: (rol) => puede(rol, "certificados", "leer"),
+      },
+    ],
+  },
+  {
+    title: "Comercial",
+    items: [
+      {
+        href: "/dashboard/cotizaciones",
+        label: "Cotizaciones",
+        icon: MessageSquareText,
+        visible: (rol) => puede(rol, "cotizaciones", "leer"),
       },
     ],
   },

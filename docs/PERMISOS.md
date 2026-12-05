@@ -39,6 +39,7 @@ La matriz vive en `backend/src/auth/roles.ts` (`PERMISOS`) y se aplica con `@Per
 | inventario · leer (envases en clientes) | ✔ | ✔ | ✔ | | ✔ | ✔ |
 | inventario · ajustar (saldo inicial) | ✔ | | | | | |
 | informes · exportar (Excel) | ✔ | ✔ | ✔ | | | |
+| cotizaciones · leer y gestionar (solicitudes de la página pública) | ✔ | ✔ | ✔ | | | |
 | certificados · leer | ✔ | ✔ | ✔ | ✔ | | |
 | certificados · escribir | ✔ | ✔ | | ✔ | | |
 | certificados · anular | ✔ | ✔ | | ✔ | | |

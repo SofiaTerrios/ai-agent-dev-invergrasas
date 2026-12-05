@@ -44,6 +44,9 @@ import {
 } from "@/graphql/movimientos";
 import ClienteBuscador from "@/components/dashboard/clientes/ClienteBuscador";
 import ContactoFormModal from "@/components/dashboard/clientes/ContactoFormModal";
+import ClienteForm from "@/components/dashboard/clientes/ClienteForm";
+import Modal from "@/components/ui/Modal";
+import { GET_ACTIVIDADES_QUERY, type ActividadEconomica } from "@/graphql/catalogos";
 
 type Linea = {
   key: number;
@@ -96,6 +99,7 @@ export default function MovimientoForm() {
   const rol = session?.user.rol;
   const puedeCrear = puede(rol, "movimientos", "crear");
   const eligeConductor = puede(rol, "movimientos", "elegirConductor");
+  const creaEmpresas = puede(rol, "clientes", "escribir");
 
   // Catalogs
   const [empresas, setEmpresas] = useState<Empresa[] | null>(null);
@@ -122,6 +126,8 @@ export default function MovimientoForm() {
   const [destinoId, setDestinoId] = useState("");
   const [observacion, setObservacion] = useState("");
   const [creandoContacto, setCreandoContacto] = useState(false);
+  const [creandoDestino, setCreandoDestino] = useState(false);
+  const [actividades, setActividades] = useState<ActividadEconomica[]>([]);
   const [error, setError] = useState("");
   const [guardando, setGuardando] = useState(false);
   const [emitido, setEmitido] = useState<Movimiento | null>(null);
@@ -178,6 +184,14 @@ export default function MovimientoForm() {
         .catch(() => set([]));
     }
   }, [token, empresaId, session?.user.id]);
+
+  // Solo se piden si se va a crear un destino (el local de la empresa las usa)
+  useEffect(() => {
+    if (!token || !creandoDestino) return;
+    graphqlRequest<{ actividadesEconomicas: ActividadEconomica[] }>(GET_ACTIVIDADES_QUERY, {}, token)
+      .then((d) => setActividades(d.actividadesEconomicas))
+      .catch(() => setActividades([]));
+  }, [token, creandoDestino]);
 
   const cargarSaldos = useCallback(
     (clienteId: string) =>
@@ -647,6 +661,16 @@ export default function MovimientoForm() {
                   <option key={c.id} value={c.id}>{c.razon_social}</option>
                 ))}
               </select>
+              {id === "mov-destino" && creaEmpresas && (
+                <button
+                  type="button"
+                  disabled={!empresaId}
+                  onClick={() => setCreandoDestino(true)}
+                  className="min-h-9 text-sm font-semibold text-brand hover:underline disabled:opacity-60"
+                >
+                  + Nuevo destino
+                </button>
+              )}
             </div>
           ))}
           <div className="space-y-1.5">
@@ -705,6 +729,34 @@ export default function MovimientoForm() {
           Generar PDF
         </Button>
       </div>
+
+      {creandoDestino && (
+        <Modal titulo="Nuevo destino" onClose={() => setCreandoDestino(false)}>
+          <p className="mb-4 text-sm text-mute">
+            Si la empresa ya está registrada, márcale el tipo Destino desde{" "}
+            <Link href="/dashboard/clientes" target="_blank" className="font-semibold text-brand hover:underline">
+              Clientes
+            </Link>
+            .
+          </p>
+          <ClienteForm
+            empresaId={empresaId}
+            tiposIniciales={["DESTINO"]}
+            actividades={actividades}
+            token={token}
+            puedeEditar={creaEmpresas}
+            onCancelar={() => setCreandoDestino(false)}
+            onGuardado={(nueva) => {
+              if (nueva.tipos.includes("DESTINO")) {
+                setDestinos((prev) => [...prev, nueva]);
+                setDestinoId(nueva.id);
+              }
+              if (nueva.tipos.includes("TRANSPORTADOR")) setTransportadores((prev) => [...prev, nueva]);
+              setCreandoDestino(false);
+            }}
+          />
+        </Modal>
+      )}
 
       {creandoContacto && cliente && (
         <ContactoFormModal

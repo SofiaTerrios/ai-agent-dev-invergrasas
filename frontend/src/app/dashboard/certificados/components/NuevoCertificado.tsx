@@ -18,6 +18,7 @@ import StepDatosLote from "./StepDatosLote";
 import StepParametros from "./StepParametros";
 import StepFechaVencimiento from "./StepFechaVencimiento";
 import StepResumen from "./StepResumen";
+import FirmanteCard from "./FirmanteCard";
 import { graphqlRequest } from "@/lib/graphql";
 import { downloadAuthenticatedFile } from "@/lib/api";
 import { print } from "graphql";
@@ -249,10 +250,23 @@ export default function NuevoCertificado() {
         )}
 
         {firmante === null && !successData && (
-          <div className="rounded-lg border border-danger/30 bg-dangerbg p-4 text-sm font-medium text-danger">
-            No hay firmante de certificados configurada. Pide al Super Administrador que la asigne
-            en Certificados antes de generar.
-          </div>
+          puede(session?.user.rol, "certificados", "configurarFirmante") ? (
+            // se asigna aquí mismo para no perder lo que ya se llenó
+            <div className="space-y-2">
+              <FirmanteCard firmante={firmante} editable token={token} onChange={setFirmante} />
+              <p className="text-sm text-mute">
+                Quien firme necesita una imagen de firma.{" "}
+                <Link href="/dashboard/usuarios" target="_blank" className="font-semibold text-brand hover:underline">
+                  Subirla en Usuarios (otra pestaña)
+                </Link>
+              </p>
+            </div>
+          ) : (
+            <div className="rounded-lg border border-danger/30 bg-dangerbg p-4 text-sm font-medium text-danger">
+              No hay una persona firmante configurada. Pide al Super Administrador que la asigne
+              en Certificados antes de generar.
+            </div>
+          )
         )}
 
         {successData ? (
@@ -331,7 +345,7 @@ export default function NuevoCertificado() {
                   Siguiente
                 </Button>
               ) : (
-                <Button onClick={handleGenerate} isLoading={isLoading} className="w-auto px-8">
+                <Button onClick={handleGenerate} isLoading={isLoading} disabled={!firmante} className="w-auto px-8">
                   Generar Certificado PDF
                 </Button>
               )}

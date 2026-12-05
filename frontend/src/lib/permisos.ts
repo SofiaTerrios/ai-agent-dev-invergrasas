@@ -63,6 +63,10 @@ const PERMISOS = {
   informes: {
     exportar: ["admin", "comercial"],
   },
+  cotizaciones: {
+    leer: ["admin", "comercial"],
+    gestionar: ["admin", "comercial"],
+  },
   certificados: {
     leer: ["admin", "calidad", "comercial"],
     escribir: ["admin", "calidad"],

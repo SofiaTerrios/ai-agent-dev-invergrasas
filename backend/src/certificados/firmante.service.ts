@@ -9,7 +9,7 @@ import { AuditoriaService } from '../auditoria/auditoria.service';
 const CLAVE_FIRMANTE = 'certificados.firmante_id';
 
 const SIN_FIRMANTE =
-  'No hay firmante de certificados configurada. El Super Administrador debe asignarla.';
+  'No hay una persona firmante configurada. El Super Administrador debe asignarla.';
 
 /**
  * Every certificado de análisis is signed by one person (IG-21): a user,

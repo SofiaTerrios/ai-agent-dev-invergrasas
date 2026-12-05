@@ -23,6 +23,8 @@ import SedeCampos, { SEDE_VACIA, sedeInput, validarSede, type SedeValores } from
 type Props = {
   // Edits this cliente; creates a new one (with its first sede) when absent
   cliente?: Cliente;
+  // Tipos marcados al crear
+  tiposIniciales?: TipoEmpresa[];
   empresaId: string;
   actividades: ActividadEconomica[];
   token?: string | null;
@@ -43,6 +45,7 @@ type Errores = Partial<Record<keyof Datos, string>>;
 
 export default function ClienteForm({
   cliente,
+  tiposIniciales = ["GENERADOR"],
   empresaId,
   actividades,
   token,
@@ -56,7 +59,7 @@ export default function ClienteForm({
     nit: formatNit(cliente?.nit, cliente?.dv),
     registro: cliente?.registro ?? "",
     ciudad: cliente?.ciudad ?? null,
-    tipos: cliente?.tipos ?? ["GENERADOR"],
+    tipos: cliente?.tipos ?? tiposIniciales,
   });
   const [sede, setSede] = useState<SedeValores>(SEDE_VACIA);
   const [errores, setErrores] = useState<Errores>({});

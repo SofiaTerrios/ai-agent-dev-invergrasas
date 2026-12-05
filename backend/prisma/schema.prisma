@@ -474,3 +474,34 @@ model InventarioEnvase {
   @@index([movimiento_id])
   @@map("inventario_envases")
 }
+
+// ── Solicitudes de cotización desde la página pública ───────────────────────
+
+enum EstadoCotizacion {
+  NUEVA
+  CONTACTADA
+  CERRADA
+}
+
+// La envía un visitante sin cuenta: no pertenece a una empresa ni a un usuario.
+model Cotizacion {
+  id             String           @id @default(uuid())
+  // Referencia corta que ve el visitante
+  numero         Int              @unique @default(autoincrement())
+  nombre         String
+  empresa        String?
+  email          String
+  telefono       String
+  ciudad         String
+  // Canecas de 20 L al mes; 0 si no pidió ese producto
+  canecas_oleina Int              @default(0)
+  canecas_rbd    Int              @default(0)
+  mensaje        String?
+  estado         EstadoCotizacion @default(NUEVA)
+  created_at     DateTime         @default(now())
+  updated_at     DateTime         @default(now()) @updatedAt
+  deleted_at     DateTime?
+
+  @@index([estado, created_at])
+  @@map("cotizaciones")
+}

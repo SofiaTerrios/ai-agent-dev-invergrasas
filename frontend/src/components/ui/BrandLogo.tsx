@@ -4,10 +4,10 @@ import Image from "next/image";
 export default function BrandLogo({ className = "h-16" }: { className?: string }) {
   return (
     <Image
-      src="/logo-invergrasas.png"
+      src="/logo-principal.png"
       alt="Invergrasas"
-      width={429}
-      height={329}
+      width={427}
+      height={327}
       priority
       className={`w-auto drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)] ${className}`}
     />

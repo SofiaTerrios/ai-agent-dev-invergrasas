@@ -1,5 +1,6 @@
 "use client";
 
+import { formatFecha, TIPO_LABELS } from "@/graphql/certificados";
 import { CertificadoFormData } from "../hooks/useCertificadoForm";
 
 interface StepResumenProps {
@@ -43,7 +44,7 @@ export default function StepResumen({ formData }: StepResumenProps) {
           </h3>
           <div className="grid grid-cols-2 gap-y-2 text-sm">
             <span className="font-bold text-mute">Producto:</span>
-            <span className="capitalize text-ink">{tipo}</span>
+            <span className="text-ink">{tipo && TIPO_LABELS[tipo]}</span>
 
             <span className="font-bold text-mute">Empresa:</span>
             <span className="text-ink">{empresa_cliente}</span>
@@ -66,7 +67,7 @@ export default function StepResumen({ formData }: StepResumenProps) {
             )}
 
             <span className="font-bold text-mute">Vencimiento:</span>
-            <span className="text-ink">{fecha_vencimiento}</span>
+            <span className="text-ink">{fecha_vencimiento && formatFecha(fecha_vencimiento, true)}</span>
           </div>
         </section>
 

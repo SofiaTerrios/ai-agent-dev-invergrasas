@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { archivo, instrument } from "@/lib/fonts";
 import BrandLogo from "@/components/ui/BrandLogo";
+import PalmOilScene from "@/components/auth/PalmOilScene";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
@@ -16,16 +17,18 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         </Link>
       </header>
 
-      <main className="relative z-10 mx-auto grid w-full max-w-[1240px] flex-1 items-center gap-12 px-[max(5vw,18px)] py-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <section className="ig-stag relative hidden min-h-[520px] flex-col justify-end lg:flex">
-          <div aria-hidden="true" className="ig-blob absolute left-[12%] top-0 h-72 w-72 xl:h-80 xl:w-80" />
-          <p className="num relative text-6xl font-extrabold leading-[0.95] xl:text-7xl">
-            Del fruto
-            <br />a la <span className="text-gold">caneca</span>
-          </p>
-          <p className="relative mt-5 max-w-[42ch] text-lg text-mute">
-            Entra al panel de operaciones: entregas, inventario de envases, certificados y clientes en un solo lugar.
-          </p>
+      <main className="relative z-10 mx-auto grid w-full max-w-[1240px] flex-1 content-center items-center gap-2 lg:gap-12 px-[max(5vw,18px)] py-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <section className="ig-stag flex min-w-0 flex-col justify-end">
+          <PalmOilScene className="h-56 w-full sm:h-72 lg:h-[430px]" />
+          <div className="hidden lg:block">
+            <p className="num text-6xl font-extrabold leading-[0.95] xl:text-7xl">
+              Del fruto
+              <br />a la <span className="text-gold">caneca</span>
+            </p>
+            <p className="mt-5 max-w-[42ch] text-lg text-mute">
+              Entra al panel de operaciones: entregas, inventario de envases, certificados y clientes en un solo lugar.
+            </p>
+          </div>
         </section>
 
         <div className="ig-enter card mx-auto w-full max-w-md p-6 sm:p-9">{children}</div>
