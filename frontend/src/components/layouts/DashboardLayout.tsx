@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Archivo, Instrument_Sans } from "next/font/google";
 import Header from "@/components/dashboard/Header";
@@ -12,6 +12,8 @@ const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instr
 
 const MODE_KEY = "ig-mode";
 type Mode = "light" | "dark";
+
+const sinSuscripcion = () => () => {};
 
 function modoInicial(): Mode {
   if (typeof window === "undefined") return "light";
@@ -26,6 +28,9 @@ function modoInicial(): Mode {
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
+  // false en el servidor y durante la hidratación: así el primer dibujo coincide
+  // en ambos lados, aunque la sesión y el tema solo existan en el navegador
+  const hidratado = useSyncExternalStore(sinSuscripcion, () => true, () => false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [mode, setMode] = useState<Mode>(modoInicial);
   const [session] = useState(() => (typeof window === "undefined" ? null : getSession()));
@@ -54,7 +59,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     }
   };
 
-  if (!session || session.user.debe_cambiar_password) {
+  if (!hidratado || !session || session.user.debe_cambiar_password) {
     return (
       <div className="grid min-h-screen place-items-center bg-canvas text-sm font-medium text-mute">
         Cargando dashboard...

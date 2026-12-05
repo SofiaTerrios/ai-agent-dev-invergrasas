@@ -3,13 +3,16 @@ import type { NextConfig } from "next";
 
 const root = path.resolve(__dirname);
 
-const nextConfig: NextConfig = {
-  // Self-contained server in .next/standalone, used by the Docker image
-  output: "standalone",
-  // Keep the frontend as the workspace root: lockfiles higher up in the repo
-  // would otherwise make Next resolve modules from there
-  outputFileTracingRoot: root,
-  turbopack: { root },
-};
+// Vercel decides the output layout itself: overriding it makes the deploy look
+// for the build files in the wrong folder. These settings are for Docker and local.
+const nextConfig: NextConfig = process.env.VERCEL
+  ? {}
+  : {
+      // Self-contained server in .next/standalone, used by the Docker image
+      output: "standalone",
+      // Keep the frontend as the workspace root
+      outputFileTracingRoot: root,
+      turbopack: { root },
+    };
 
 export default nextConfig;
